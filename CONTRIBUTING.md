@@ -1,6 +1,6 @@
-# Contributing
+# Contributing to Darkelf Cocoa 8.0.0
 
-Identify the edition in your issue or pull request. This checkout builds the 7.1.8 Python edition. The 8.0.0 instructions require the separate Xcode project. Follow the matching [build guide](BUILD.md).
+Start with the [build guide](BUILD.md). Include the commit and Xcode version when reporting build problems.
 
 ## Test a browser change
 

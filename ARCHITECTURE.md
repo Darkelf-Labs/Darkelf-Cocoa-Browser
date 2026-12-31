@@ -1,10 +1,4 @@
-# Browser architecture
-
-## 7.1.8 source tree
-
-The `darkelf` entry point calls `darkelf_cocoa.main:run`. Python reaches AppKit and WebKit through PyObjC. The package separates tab management, site policy, content rules, monitoring and appearance. The 7.1.8 content-rule engine uses revision 15.33.
-
-## 8.0.0 standalone project
+# Darkelf Cocoa 8.0.0 architecture
 
 | Component | Responsibility |
 | --- | --- |
@@ -16,7 +10,7 @@ The `darkelf` entry point calls `darkelf_cocoa.main:run`. Python reaches AppKit 
 
 Each new tab receives a web view, a nonpersistent data store and a fresh identity. The browser registers scripts before navigation. The page can read the derived canvas value injected at startup. Native code retains the root and salt. Later chain updates leave that registered value unchanged.
 
-The optional request isolation policy can move cross-host main-frame GET requests to a fresh tab. Host comparisons differ from 7.1.8 registrable-domain handling, so test sign-in flows that cross subdomains.
+The optional request isolation policy can move cross-host main-frame GET requests to a fresh tab. Host comparisons can treat related subdomains as separate hosts, so test sign-in flows that cross subdomains.
 
 ## Port limitations
 

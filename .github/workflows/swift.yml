@@ -1,0 +1,11 @@
+name: Darkelf Cocoa macOS
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build universal app and run reference checks
+        run: bash Checks/verify-release.sh

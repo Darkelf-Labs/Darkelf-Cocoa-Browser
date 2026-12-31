@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darkelf Browser</title>
+
+<style>
+
+:root{
+  --bg:#0a0b10;
+  --accent:#34C759;
+  --text:#eef2f6;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  height:100%;
+  margin:0;
+  overflow:hidden;
+}
+
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(52,199,89,.35), transparent 60%),
+    radial-gradient(1000px 600px at 120% 10%, rgba(52,199,89,.45), transparent 60%),
+    var(--bg);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  color:var(--text);
+}
+
+/* animated particle grid */
+
+.particles{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+
+  background-image:
+    radial-gradient(rgba(52,199,89,.7) 1px, transparent 1px);
+
+  background-size:90px 90px;
+
+  opacity:.15;
+
+  animation:particleMove 80s linear infinite;
+}
+
+@keyframes particleMove{
+  from{transform:translateY(0);}
+  to{transform:translateY(-200px);}
+}
+
+/* logo */
+
+.brand{
+  font-size:3.7rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:#34C759;
+
+  text-shadow:
+    0 0 10px rgba(52,199,89,.8),
+    0 0 30px rgba(52,199,89,.5),
+    0 0 60px rgba(52,199,89,.25);
+
+  animation:pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse{
+
+  0%{
+    text-shadow:
+      0 0 10px rgba(52,199,89,.8),
+      0 0 30px rgba(52,199,89,.5),
+      0 0 60px rgba(52,199,89,.25);
+  }
+
+  50%{
+    text-shadow:
+      0 0 18px rgba(52,199,89,1),
+      0 0 50px rgba(52,199,89,.7),
+      0 0 90px rgba(52,199,89,.4);
+  }
+
+  100%{
+    text-shadow:
+      0 0 10px rgba(52,199,89,.8),
+      0 0 30px rgba(52,199,89,.5),
+      0 0 60px rgba(52,199,89,.25);
+  }
+
+}
+
+.tagline{
+  margin-top:20px;
+  font-size:1rem;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:#cfd8e3;
+}
+
+.ai{
+  position:absolute;
+  bottom:50px;
+  font-size:.85rem;
+  letter-spacing:.25em;
+  color:#34C759;
+  opacity:.8;
+}
+
+</style>
+</head>
+
+<body>
+
+
+
+<div class="brand">
+Darkelf Browser
+</div>
+
+<div class="tagline">
+Cocoa • Private • Hardened
+</div>
+
+<div class="ai">
+Darkelf MiniAI Sentinel
+</div>
+
+</body>
+</html>

@@ -1,19 +1,6 @@
-# Build and verify
+# Build and verify Darkelf Cocoa 8.0.0
 
-## Repository checkout · 7.1.8
-
-From the repository root on macOS, use Python 3.11 or newer.
-
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
-darkelf
-```
-
-## Standalone Swift project · 8.0.0
-
-Use the directory containing `Darkelf.xcodeproj`. The Python checkout does not include this project yet. Select full Xcode on macOS 14 or later and allow network access for the initial CryptoSwift 1.8.4 fetch.
+From the repository root, select full Xcode on macOS 14 or later and allow network access for the first CryptoSwift 1.8.4 fetch.
 
 For a local build, signature check, reference test and launch, run `bash build-and-run.command`. For debugging, select the Darkelf scheme and My Mac in Xcode.
 

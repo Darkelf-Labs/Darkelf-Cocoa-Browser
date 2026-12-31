@@ -1,4 +1,4 @@
-# Privacy in the 8.0.0 development build
+# Privacy in Darkelf Cocoa 8.0.0
 
 ## What stays on the Mac
 

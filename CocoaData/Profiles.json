@@ -1,0 +1,126 @@
+{
+  "names": [
+    "Green",
+    "Blue",
+    "Purple",
+    "Orange",
+    "Red",
+    "Teal",
+    "Cyan",
+    "Gold",
+    "Pink",
+    "Magenta",
+    "Amber",
+    "Silver"
+  ],
+  "colors": [
+    [
+      51,
+      199,
+      89
+    ],
+    [
+      51,
+      140,
+      255
+    ],
+    [
+      176,
+      102,
+      255
+    ],
+    [
+      255,
+      148,
+      46
+    ],
+    [
+      255,
+      71,
+      82
+    ],
+    [
+      46,
+      209,
+      199
+    ],
+    [
+      31,
+      209,
+      250
+    ],
+    [
+      245,
+      191,
+      56
+    ],
+    [
+      255,
+      107,
+      173
+    ],
+    [
+      224,
+      76,
+      217
+    ],
+    [
+      255,
+      173,
+      31
+    ],
+    [
+      184,
+      196,
+      212
+    ]
+  ],
+  "backgrounds": [
+    "Darkelf Glow",
+    "Midnight",
+    "Aurora",
+    "Nebula",
+    "Carbon",
+    "Pure Black",
+    "Deep Ocean",
+    "Crimson Eclipse",
+    "Emerald Matrix",
+    "Arctic Frost"
+  ],
+  "css": [
+    "radial-gradient(1200px 600px at 20% -10%, rgba(@R,@G,@B,.35), transparent 60%),radial-gradient(1000px 600px at 120% 10%, rgba(@R,@G,@B,.45), transparent 60%),#0a0b10",
+    "radial-gradient(900px 520px at 50% -15%, rgba(35,64,110,.30), transparent 65%),linear-gradient(145deg,#05070c 0%,#0a1020 55%,#03050a 100%)",
+    "radial-gradient(850px 500px at 12% 5%, rgba(@R,@G,@B,.30), transparent 62%),radial-gradient(900px 550px at 92% 10%, rgba(40,120,170,.28), transparent 65%),linear-gradient(160deg,#050a0d,#071411 55%,#05070b)",
+    "radial-gradient(800px 520px at 20% 0%, rgba(108,55,190,.32), transparent 65%),radial-gradient(900px 600px at 105% 20%, rgba(@R,@G,@B,.22), transparent 65%),linear-gradient(150deg,#090711,#10091a 48%,#05070c)",
+    "linear-gradient(135deg,rgba(255,255,255,.025) 25%,transparent 25%) 0 0/24px 24px,linear-gradient(315deg,rgba(255,255,255,.018) 25%,transparent 25%) 0 0/24px 24px,linear-gradient(145deg,#090a0c,#111317 55%,#07080a)",
+    "#000000",
+    "radial-gradient(900px 560px at 18% 0%, rgba(0,115,180,.34), transparent 62%),radial-gradient(900px 620px at 105% 18%, rgba(0,205,220,.16), transparent 66%),linear-gradient(155deg,#02070d 0%,#031421 52%,#010509 100%)",
+    "radial-gradient(820px 520px at 50% -8%, rgba(190,28,48,.34), transparent 62%),radial-gradient(700px 520px at 100% 25%, rgba(105,8,24,.20), transparent 68%),linear-gradient(155deg,#080305 0%,#140508 52%,#030204 100%)",
+    "linear-gradient(rgba(20,210,100,.035) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(20,210,100,.028) 1px,transparent 1px) 0 0/34px 34px,radial-gradient(900px 560px at 50% -10%,rgba(20,190,90,.22),transparent 64%),linear-gradient(160deg,#020805,#04110a 55%,#010403)",
+    "radial-gradient(950px 580px at 24% -12%,rgba(168,211,242,.33),transparent 63%),radial-gradient(850px 540px at 105% 18%,rgba(115,169,210,.22),transparent 67%),linear-gradient(155deg,#101b2b 0%,#142235 48%,#070d18 100%)"
+  ],
+  "signals": [
+    "nmap",
+    "sqlmap",
+    "metasploit",
+    "burpsuite",
+    "nikto",
+    "dirbuster",
+    "hydra",
+    "wireshark",
+    "tcpdump",
+    "ettercap",
+    "aircrack",
+    "hashcat",
+    "johntheripper",
+    "cobalt",
+    "mimikatz"
+  ],
+  "suffixes": [
+    ".cf",
+    ".ga",
+    ".gq",
+    ".ml",
+    ".tk"
+  ]
+}

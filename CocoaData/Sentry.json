@@ -1,0 +1,1 @@
+[{"trigger": {"url-filter": "^https?://js\\.sentry-cdn\\.com/", "resource-type": ["script"]}, "action": {"type": "block"}}, {"trigger": {"url-filter": "^https?://browser\\.sentry-cdn\\.com/", "resource-type": ["script"]}, "action": {"type": "block"}}]

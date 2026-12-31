@@ -1,33 +1,16 @@
-# Install Darkelf Cocoa
+# Install Darkelf Cocoa 8.0.0
 
-## Published macOS app
+The universal app runs on Apple Silicon and Intel Macs with macOS 14 or later.
 
-1. Open the [7.1.8 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v.7.1.8). Download both the DMG and its matching .sha256 file into Downloads.
-2. In Terminal, compare the first column of these two outputs. The complete 64-character digests must match. Stop if they differ.
-
-```bash
-cd "$HOME/Downloads" &&
-shasum -a 256 Darkelf-Cocoa-7.1.8.dmg &&
-cat Darkelf-Cocoa-7.1.8.dmg.sha256
-```
-
-3. Open the DMG, drag the app into Applications and eject the mounted volume. Launch the installed copy from Applications. If macOS blocks it, check the download source and signature before continuing.
-
-## Python edition
-
-On macOS with Python 3.11, install the published package in a dedicated environment.
+1. Open the [8.0.0 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.0). Download the universal DMG and its matching .sha256 file into Downloads.
+2. Run this check in Terminal. Continue only if the command prints OK.
 
 ```bash
-python3.11 -m venv "$HOME/.venvs/darkelf-cocoa"
-source "$HOME/.venvs/darkelf-cocoa/bin/activate"
-python -m pip install darkelf-cocoa==7.1.8
-darkelf
+cd "$HOME/Downloads" && shasum -a 256 -c Darkelf-Cocoa-8.0.0-macOS-universal.dmg.sha256
 ```
 
-Authentication prompts may show a different application name when launched through Python.
+3. Open the DMG, drag Darkelf into Applications and eject the mounted volume. Launch the installed copy and confirm About shows 8.0.0.
 
-## Testing 8.0.0
+Finder may display a generic icon for a downloaded DMG. The mounted volume and installed app have separate icons. If macOS blocks the app, check the download source and signature before continuing.
 
-The universal build targets macOS 14 or later. Keep your existing app while testing the [standalone project](BUILD.md). Check About for version 8.0.0. The Python installer supplies the older edition.
-
-The planned image is `Darkelf-Cocoa-8.0.0-macOS-universal.dmg`. Finder may display a generic icon for the downloaded file. Check the mounted volume and the app separately. An icon alone cannot establish authenticity.
+For a source build, follow [Build and verify](BUILD.md).

@@ -31,7 +31,7 @@ jobs:
 
       - name: Run Darkelf SecureAudit
         run: |
-          darkelf-secureaudit darkelf_cocoa --sarif results.sarif
+          darkelf-secureaudit . --sarif results.sarif
 
       - name: Upload SARIF to GitHub Code Scanning
         if: always()

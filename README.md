@@ -1,17 +1,12 @@
-<img src="https://raw.githubusercontent.com/Darkelf-Labs/Darkelf-Cocoa-Browser/main/darkelf_cocoa/assets/branding/darkelf.png" width="96" alt="Darkelf Cocoa logo">
+<img src="CocoaData/darkelf.png" width="96" alt="Darkelf Cocoa logo">
 
-# Darkelf Cocoa Browser
+# Darkelf Cocoa Browser 8.0.0
 
-Darkelf Cocoa is a macOS browser built around Apple WebKit. Open a private tab, choose an accent in Appearance and use Browser Lock to restrict access when you step away.
+A native macOS browser built with SwiftUI, AppKit and Apple WebKit. Each tab opens with a separate temporary website data store. Browser Lock lets you restrict access when you step away.
 
-[Download 7.1.8](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v.7.1.8) · [Installation](INSTALL.md) · [Changes](CHANGELOG.md) · [Website](https://darkelfbrowser.com)
+**macOS 14 or later · Apple Silicon and Intel**
 
-## Choose your version
-
-| Version | Availability | Technology |
-| --- | --- | --- |
-| 7.1.8 | Published DMG and Python package. This repository contains the Python source. | PyObjC, AppKit and WebKit |
-| 8.0.0 | Standalone macOS 14+ development build for Apple Silicon and Intel. Swift source and release assets are pending publication. | SwiftUI, AppKit and WebKit |
+[Download 8.0.0](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.0) · [Installation](INSTALL.md) · [Changes](CHANGELOG.md) · [Website](https://darkelfbrowser.com)
 
 ## Using 8.0.0
 
