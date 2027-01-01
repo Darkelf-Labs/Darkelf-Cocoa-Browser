@@ -1,4 +1,4 @@
-# Contributing to Darkelf Cocoa 8.0.4
+# Contributing to Darkelf Cocoa 8.0.5
 
 Start with the [build guide](BUILD.md). Include the commit and Xcode version when reporting build problems.
 
@@ -31,6 +31,23 @@ Test the player fullscreen button and Escape on YouTube, ESPN and an embedded pl
 
 ## Playback changes
 
-Use Node.js to run `node Checks/youtube.cjs` and `node Checks/sponsor.cjs` from an 8.0.4 checkout. Add a synthetic regression fixture for each parser change. Keep unrelated hosts and unknown response formats unchanged.
+Use Node.js to run `node Checks/youtube.cjs` and `node Checks/sponsor.cjs` from an 8.0.5 checkout. Add a synthetic regression fixture for each parser change. Keep unrelated hosts and unknown response formats unchanged.
 
 Report live results separately from fixture results. Include the two switch settings, whether you used a fresh tab, and whether playback stopped on close. Follow the [playback checklist](docs/YOUTUBE.md#playback-checks). Omit account details, cookies, private URLs and viewing history.
+
+## Resource verification
+
+Before submitting browser script changes, run:
+
+    python3 Checks/verify-assets.py
+    node Checks/reference.cjs
+    node Checks/youtube.cjs
+    node Checks/sponsor.cjs
+
+Keep generated Swift resources, original scripts and the
+asset manifest synchronized.
+
+Do not commit credentials, private validation archives,
+notarization logs, disk images or local build directories.
+
+Report public and private security validation separately.

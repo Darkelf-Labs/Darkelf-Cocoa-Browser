@@ -1,6 +1,6 @@
-# Darkelf Cocoa 8.0.4 architecture
+# Darkelf Cocoa 8.0.5 architecture
 
-AppKit manages windows and native menus. SwiftUI renders browser controls around WebKit. The 15 Swift files share one application target.
+AppKit manages windows and native menus. SwiftUI renders browser controls around WebKit. The 15 application Swift files and generated WebScripts.swift share one application target.
 
 | Source | Responsibility |
 | --- | --- |
@@ -35,11 +35,34 @@ MiniAI and intrusion indicators use adapted heuristics. Filter subscriptions sup
 
 Browser.swift enables WebKit element fullscreen on each new web view. BrowserMenus.swift hides the window title. The native window fullscreen shortcut remains independent of player controls.
 
-## YouTube playback in build 5
+## YouTube playback in build 6
 
 1. `TabActions.swift` and `NavigationPolicy.swift` choose a Safari-style user agent for the three supported HTTPS hosts and reset it on other main-frame destinations.
-2. `Browser.swift` reads the tab’s settings when creating its content controller. The page-world script `CocoaData/YouTube.js` filters recognized player data. It leaves playback URLs alone.
+2. `Browser.swift` uses the tab’s settings when creating its content controller. The page-world script `CocoaData/YouTube.js` filters recognized player data. It leaves playback URLs alone.
 3. When enabled, `CocoaData/SponsorBlock.js` runs in a separate WebKit content world. A native message handler accepts a four-character hexadecimal prefix, checks the frame and origin, and calls a fixed endpoint. Responses are size-limited and redirects are refused.
 4. `BrowserModels.swift` disposes closed pages. The media shutdown path is shared with session wipe. Selecting another open tab does not dispose it.
 
 The [Privacy Core library](docs/DARKELF_PRIVACY_CORE.md) compiles rule lists. The browser target owns the YouTube scripts, compatibility policy and sponsor bridge.
+
+## Embedded JavaScript architecture
+
+| Component | Responsibility |
+| --- | --- |
+| Generated/WebScripts.swift | Compiled JavaScript resources |
+| Checks/embed-scripts.py | JavaScript embedding utility |
+| Checks/verify-assets.py | Resource integrity verification |
+| Checks/assets-805.json | Release resource manifest |
+
+Build 6 embeds 12 reviewed JavaScript resources in Swift.
+The original JavaScript files remain available for inspection.
+
+## Native technology stack
+
+- Swift: application logic.
+- SwiftUI: browser interface.
+- AppKit: native windows and menus.
+- WebKit: system-provided rendering and JavaScript execution.
+- Darkelf Privacy Core: native Swift filtering.
+
+Darkelf Cocoa uses Apple's system WebKit rather than bundling
+a separate browser engine.
