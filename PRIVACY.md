@@ -1,4 +1,4 @@
-# Privacy in Darkelf Cocoa 8.0.1
+# Privacy in Darkelf Cocoa 8.0.2
 
 ## Choose how to leave a session
 
@@ -24,3 +24,7 @@ Browser Lock uses macOS authentication to restrict access to the running interfa
 ## Limits
 
 Blocking and fingerprint mitigations can miss trackers or interfere with sites. A session wipe cannot remove server logs, copies in backups or files you saved. Review [security limits](SECURITY.md) before relying on these controls.
+
+## MiniAI Sentinel
+
+The panel summarizes activity observed during this session. WebKit can block resources before the browser sees them, so the totals exclude those blocks.

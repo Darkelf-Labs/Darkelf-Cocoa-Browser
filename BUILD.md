@@ -1,11 +1,11 @@
-# Build and verify Darkelf Cocoa 8.0.1
+# Build and verify Darkelf Cocoa 8.0.2
 
 Select full Xcode on macOS 14 or later and allow network access for the first CryptoSwift 1.8.4 fetch.
 
-To reproduce the release, start from [v8.0.1](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/tree/v8.0.1) at commit `83ec38934f05dab92feff5318038c840ac15c01f`. Run commands from the project root.
+To reproduce the release, start from [v8.0.2](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/tree/v8.0.2). Run commands from the project root.
 
 ```bash
-git clone --branch v8.0.1 --depth 1 https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
+git clone --branch v8.0.2 --depth 1 https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
 cd Darkelf-Cocoa-Browser
 git rev-parse HEAD
 ```
@@ -26,7 +26,7 @@ set -eu
 xcodebuild -project Darkelf.xcodeproj -scheme Darkelf \
   -configuration Release -destination 'generic/platform=macOS' \
   -derivedDataPath "$PWD/.build" ARCHS="arm64 x86_64" \
-  ONLY_ACTIVE_ARCH=NO MARKETING_VERSION=8.0.1 CODE_SIGNING_ALLOWED=NO build
+  ONLY_ACTIVE_ARCH=NO MARKETING_VERSION=8.0.2 CODE_SIGNING_ALLOWED=NO build
 app="$PWD/.build/Build/Products/Release/Darkelf.app"
 bin="$app/Contents/MacOS/Darkelf"
 archs="$(lipo -archs "$bin")"
@@ -34,8 +34,8 @@ echo "$archs"
 for arch in arm64 x86_64; do
   echo "$archs" | grep -qw "$arch"
 done
-test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.1
-test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = 2
+test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.2
+test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = 3
 for asset in Darkelf.icns CocoaData/darkelf.png CocoaData/darkelf-mark.png CocoaData/menu.svg; do
   test -s "$app/Contents/Resources/$asset"
 done

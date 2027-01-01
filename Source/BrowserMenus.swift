@@ -23,6 +23,7 @@ extension Browser {
         host.collectionBehavior.insert(.fullScreenPrimary)
         host.appearance = NSAppearance(named: .darkAqua)
         host.backgroundColor = .black
+        host.titleVisibility = .hidden
         host.titlebarAppearsTransparent = true
         host.titlebarSeparatorStyle = .none
         host.tabbingMode = .disallowed

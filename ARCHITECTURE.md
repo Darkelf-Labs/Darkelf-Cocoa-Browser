@@ -1,4 +1,4 @@
-# Darkelf Cocoa 8.0.1 architecture
+# Darkelf Cocoa 8.0.2 architecture
 
 AppKit manages windows and native menus. SwiftUI renders browser controls around WebKit. The 15 Swift files share one application target.
 
@@ -30,3 +30,7 @@ The optional request isolation policy can move cross-host main-frame GET request
 ## Port limitations
 
 MiniAI and intrusion indicators use adapted heuristics. Filter subscriptions support a subset of rule syntax. Multiwindow behavior, blob downloads and site exceptions still need parity testing. Download hashing can load an entire file into memory. Use small fixtures for tests.
+
+## Fullscreen presentation
+
+Browser.swift enables WebKit element fullscreen on each new web view. BrowserMenus.swift hides the window title. The native window fullscreen shortcut remains independent of player controls.

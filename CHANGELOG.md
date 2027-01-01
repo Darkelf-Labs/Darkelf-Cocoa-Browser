@@ -1,5 +1,13 @@
 # Darkelf Cocoa changes
 
+## 8.0.2
+
+[Release and checksum](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.2) · [Installation](INSTALL.md)
+
+- Restored WebKit fullscreen requests for video players and other page elements.
+- Hid the window title beside the macOS traffic lights while retaining the window controls.
+- Clarified what the MiniAI Sentinel session counters include. Detection rules are unchanged.
+
 ## 8.0.1
 
 [Release and checksum](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.1) · [Installation](INSTALL.md) · [Source changes](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/compare/v8.0.0...v8.0.1)

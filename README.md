@@ -2,7 +2,7 @@
   <img src="CocoaData/darkelf.png" width="112" alt="Darkelf Cocoa logo">
 </p>
 
-<h1 align="center">Darkelf Cocoa 8.0.1</h1>
+<h1 align="center">Darkelf Cocoa 8.0.2</h1>
 
 <p align="center">
   <strong>One browser window. Separate sign-ins in every tab.</strong><br>
@@ -10,14 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/source-8.0.1-237A57" alt="Source version 8.0.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/source-8.0.2-237A57" alt="Source version 8.0.2"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-24292f?logo=apple" alt="macOS 14 or later">
   <img src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20AppKit-F05138?logo=swift&logoColor=white" alt="SwiftUI and AppKit">
   <img src="https://img.shields.io/badge/WebKit-Universal-1861A3" alt="WebKit on Apple Silicon and Intel">
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#build-from-source">Build 8.0.1</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://darkelfbrowser.com">Website</a>
+  <a href="#install">Install</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#build-from-source">Build 8.0.2</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://darkelfbrowser.com">Website</a>
 </p>
 
 ## Feature highlights
@@ -33,19 +33,21 @@
 | **Snapshots and downloads** | Save the visible page as a PNG and review download checksums during the session. |
 | **Native Mac interface** | Search with the inline Find bar, identify tabs by favicon and customize accent colors across tabs, icons and menus. Open About in a glass panel inside the window. |
 
-### What changed in 8.0.1
+### What changed in 8.0.2
 
-The browser menu now links to the Darkelf Labs Homebrew tap. This update also simplifies keyboard and context menu handling, reorganizes the Swift code into 15 files and addresses SwiftLint findings. [Full changelog](CHANGELOG.md)
+Use the video player’s fullscreen button to expand supported videos. Press **Esc** to return to the page. **⌃⌘F** still controls the browser window.
+
+The window title is hidden beside the macOS controls. MiniAI Sentinel now explains which activity its session counters include. [Full changelog](CHANGELOG.md)
 
 ## Install
 
-**[Download Darkelf Cocoa 8.0.1](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.1)** · [Verify the DMG](INSTALL.md) · [Build from the tagged source](#build-from-source)
+**[Download Darkelf Cocoa 8.0.2](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.2)** · [Verify the DMG](INSTALL.md) · [Build from the tagged source](#build-from-source)
 
 Darkelf Cocoa runs on **macOS Sonoma 14 or later**. The same universal app works on Apple Silicon and Intel Macs.
 
 ### Homebrew
 
-Check the version with `brew info --cask darkelf-labs/tap/darkelf-cocoa`. If the tap lists an earlier version, use the DMG below for 8.0.1.
+Check the version with `brew info --cask darkelf-labs/tap/darkelf-cocoa`. If the tap lists an earlier version, use the DMG below for 8.0.2.
 
 ```bash
 brew install --cask darkelf-labs/tap/darkelf-cocoa
@@ -81,7 +83,7 @@ To uninstall the app, run `brew uninstall --cask darkelf-labs/tap/darkelf-cocoa`
 
 ### Download the DMG
 
-1. Open the [8.0.1 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.1) and download the universal `.dmg` under **Assets**.
+1. Open the [8.0.2 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.2) and download the universal `.dmg` under **Assets**.
 2. [Verify the checksum](INSTALL.md), then open the disk image.
 3. Drag **Darkelf** into **Applications**, eject the volume and launch the installed app.
 
@@ -115,7 +117,7 @@ To change the accent color, open the three-line menu beside the address bar and 
 With full Xcode selected, run these commands on your Mac. The first build downloads CryptoSwift.
 
 ```bash
-git clone --branch v8.0.1 --depth 1 https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
+git clone --branch v8.0.2 --depth 1 https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
 cd Darkelf-Cocoa-Browser
 bash build-and-run.command
 ```

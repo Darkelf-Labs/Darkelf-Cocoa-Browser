@@ -1,4 +1,4 @@
-# Contributing to Darkelf Cocoa 8.0.1
+# Contributing to Darkelf Cocoa 8.0.2
 
 Start with the [build guide](BUILD.md). Include the commit and Xcode version when reporting build problems.
 
@@ -24,3 +24,7 @@ Use a controlled site and disposable data. Record macOS version, processor, buil
 5. Save a small test download, lock and unlock the browser, then wipe the session. Confirm tabs and bookmarks clear while the saved file remains.
 
 For the Swift edition, run the reference checks when changing identity logic. Report skipped checks explicitly. Exclude build output, personal profiles, credentials and notarization logs from commits. Follow [private reporting guidance](SECURITY.md) for vulnerabilities.
+
+## Video regression check
+
+Test the player fullscreen button and Escape on YouTube, ESPN and an embedded player that permits fullscreen. Check window fullscreen separately with ⌃⌘F.

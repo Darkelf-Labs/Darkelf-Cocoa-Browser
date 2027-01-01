@@ -129,7 +129,7 @@ struct AboutCard: View {
             Text(
                 "Version "
                     + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString")
-                        as? String ?? "8.0.1"))
+                        as? String ?? "8.0.2"))
             Text("Private browsing for macOS").font(.headline)
             Text("Swift • AppKit • Apple WebKit").foregroundStyle(.secondary)
             Text("Developed by Dr. Kevin Moore").foregroundStyle(.secondary)

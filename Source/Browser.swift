@@ -144,6 +144,7 @@ extension Browser {
         cfg.websiteDataStore = .nonPersistent()
         cfg.defaultWebpagePreferences.allowsContentJavaScript = javascript
         cfg.preferences.javaScriptCanOpenWindowsAutomatically = false
+        cfg.preferences.isElementFullscreenEnabled = true
         cfg.mediaTypesRequiringUserActionForPlayback = []
         let controller = WKUserContentController()
         let preview = Preview()
