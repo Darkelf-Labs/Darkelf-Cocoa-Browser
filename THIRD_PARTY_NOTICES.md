@@ -1,12 +1,14 @@
-# Dependencies and attribution
+# Darkelf Cocoa 8.0.1 dependencies and attribution
 
 Darkelf Cocoa uses the [LGPL-3.0-or-later license](LICENSE). Dependencies retain their own terms.
 
 | Edition | Component | Use |
 | --- | --- | --- |
-| 8.0.0 | [CryptoSwift 1.8.4](https://github.com/krzyzanowskim/CryptoSwift/tree/1.8.4) | SHA-3 for local identity calculations |
-| 8.0.0 | Apple AppKit and WebKit | System interface and rendering |
-| 8.0.0 | Apple SwiftUI | Browser interface |
+| 8.0.1 | [CryptoSwift 1.8.4](https://github.com/krzyzanowskim/CryptoSwift/tree/1.8.4) | SHA-3 for local identity calculations |
+| 8.0.1 | Apple AppKit and WebKit | System interface and rendering |
+| 8.0.1 | Apple SwiftUI | Browser interface |
+
+See the [Xcode project](Darkelf.xcodeproj/project.pbxproj) for the CryptoSwift dependency and the [upstream license](https://github.com/krzyzanowskim/CryptoSwift/blob/1.8.4/LICENSE) for its terms. Apple supplies the system frameworks with macOS.
 
 Optional [EasyList](https://easylist.to/) subscriptions have separate terms.
 

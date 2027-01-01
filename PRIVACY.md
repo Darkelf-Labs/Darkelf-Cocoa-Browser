@@ -1,4 +1,12 @@
-# Privacy in Darkelf Cocoa 8.0.0
+# Privacy in Darkelf Cocoa 8.0.1
+
+## Choose how to leave a session
+
+| Action | Result |
+| --- | --- |
+| Open another tab | The new tab starts with a separate website data store. The original tab stays open. |
+| Lock the browser | Open tabs stay available after authentication. |
+| End the session | Tabs and session bookmarks clear. Files already saved remain on disk. |
 
 ## What stays on the Mac
 

@@ -1,6 +1,17 @@
-# Contributing to Darkelf Cocoa 8.0.0
+# Contributing to Darkelf Cocoa 8.0.1
 
 Start with the [build guide](BUILD.md). Include the commit and Xcode version when reporting build problems.
+
+## Before opening a pull request
+
+Branch from the latest `main`. Use the [source map](ARCHITECTURE.md) to locate the relevant component. When adding a Swift file, include it in the Darkelf target and update that map.
+
+```bash
+swiftlint lint --strict --no-cache Source
+bash Checks/verify-release.sh
+```
+
+Include the results and any visible behavior changes in the pull request. Check the Swift CodeQL results for the same commit.
 
 ## Test a browser change
 

@@ -39,11 +39,13 @@ The browser menu now links to the Darkelf Labs Homebrew tap. This update also si
 
 ## Install
 
-**8.0.1 is the source version on `main`.** [Build it with Xcode](#build-from-source) to try these changes. For a packaged build, choose Homebrew or the latest DMG.
+**[Download Darkelf Cocoa 8.0.1](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.1)** · [Verify the DMG](INSTALL.md) · [Build from the tagged source](#build-from-source)
 
 Darkelf Cocoa runs on **macOS Sonoma 14 or later**. The same universal app works on Apple Silicon and Intel Macs.
 
 ### Homebrew
+
+Check the version with `brew info --cask darkelf-labs/tap/darkelf-cocoa`. If the tap lists an earlier version, use the DMG below for 8.0.1.
 
 ```bash
 brew install --cask darkelf-labs/tap/darkelf-cocoa
@@ -79,7 +81,7 @@ To uninstall the app, run `brew uninstall --cask darkelf-labs/tap/darkelf-cocoa`
 
 ### Download the DMG
 
-1. Open the [latest release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest) and download the universal `.dmg` under **Assets**.
+1. Open the [8.0.1 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.1) and download the universal `.dmg` under **Assets**.
 2. [Verify the checksum](INSTALL.md), then open the disk image.
 3. Drag **Darkelf** into **Applications**, eject the volume and launch the installed app.
 
@@ -113,7 +115,7 @@ To change the accent color, open the three-line menu beside the address bar and 
 With full Xcode selected, run these commands on your Mac. The first build downloads CryptoSwift.
 
 ```bash
-git clone https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
+git clone --branch v8.0.1 --depth 1 https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
 cd Darkelf-Cocoa-Browser
 bash build-and-run.command
 ```

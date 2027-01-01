@@ -1,12 +1,27 @@
-# Darkelf Cocoa 8.0.0 architecture
+# Darkelf Cocoa 8.0.1 architecture
 
-| Component | Responsibility |
+AppKit manages windows and native menus. SwiftUI renders browser controls around WebKit. The 15 Swift files share one application target.
+
+| Source | Responsibility |
 | --- | --- |
-| Source/Darkelf.swift | AppKit window, SwiftUI shell, keyboard commands, panels and menus |
-| Source/Browser.swift | Tab selection, WebKit configuration, navigation policy and downloads |
-| Source/Inspector.swift | Inspection and monitoring views |
-| Source/Privacy.swift | Native identity state and local event-chain checks |
-| CocoaData | Home template, branding, JavaScript, filtering data and synthetic test vectors |
+| [Browser.swift](Source/Browser.swift) | WebKit configuration, script registration and browser startup |
+| [BrowserControls.swift](Source/BrowserControls.swift) | Web view bridge and toolbar controls |
+| [BrowserMenus.swift](Source/BrowserMenus.swift) | App menu commands, window styling and context menus |
+| [BrowserModels.swift](Source/BrowserModels.swift) | Tab state, panel definitions and resource loading |
+| [BrowserShell.swift](Source/BrowserShell.swift) | Browser layout, tab strip and active tab styling |
+| [Darkelf.swift](Source/Darkelf.swift) | Application lifecycle, window setup and accent synchronization |
+| [FilterUpdates.swift](Source/FilterUpdates.swift) | Filter refresh, replacement and restoration |
+| [Inspector.swift](Source/Inspector.swift) | Privacy settings, monitoring, downloads and session controls |
+| [KeyboardCommands.swift](Source/KeyboardCommands.swift) | Keyboard shortcuts and event routing |
+| [MenuRows.swift](Source/MenuRows.swift) | Native menu rows, hover tracking and actions |
+| [NavigationPolicy.swift](Source/NavigationPolicy.swift) | Navigation decisions, host changes and WebKit callbacks |
+| [Privacy.swift](Source/Privacy.swift) | Local identity state and reference checks |
+| [Subscription.swift](Source/Subscription.swift) | Parsing supported network and cosmetic filter rules |
+| [TabActions.swift](Source/TabActions.swift) | Tab selection, closing, cycling and navigation |
+| [Transfers.swift](Source/Transfers.swift) | Download handling, cancellation and completion |
+| [CocoaData](CocoaData) | Home template, branding, scripts, filtering data and test vectors |
+
+## Tab lifecycle
 
 Each new tab receives a web view, a nonpersistent data store and a fresh identity. The browser registers scripts before navigation. The page can read the derived canvas value injected at startup. Native code retains the root and salt. Later chain updates leave that registered value unchanged.
 
