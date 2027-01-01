@@ -294,9 +294,9 @@ extension Inspector {
         Image(nsImage: Assets.image("darkelf-mark.png")).renderingMode(.template).resizable()
             .scaledToFit().foregroundStyle(browser.tint).frame(width: 88, height: 88)
         Text("Darkelf Cocoa").font(.title.bold())
-        Text("Version 8.0.2 • Dr. Kevin Moore").foregroundStyle(.secondary)
+        Text("Version \(Assets.appVersion) • Dr. Kevin Moore").foregroundStyle(.secondary)
         action("About Darkelf Cocoa", "info.circle") { browser.openAbout() }
-        metric("Browser version", "Cocoa 8.0.2")
+        metric("Browser version", "Cocoa \(Assets.appVersion)")
         metric("Engine", "Apple WebKit")
         metric("Host", "Swift / AppKit")
         Text(ProcessInfo.processInfo.operatingSystemVersionString)

@@ -1,5 +1,11 @@
 # Darkelf Cocoa changes
 
+## 8.0.5 · Build 6
+
+- Both About views display the version from the installed application bundle.
+- WebKit uses JavaScript compiled into the application. Build checks compare the embedded scripts with all 12 reviewed JavaScript files.
+- Release checks compare the bundled artwork, scripts, filters and notices against the source files.
+
 ## 8.0.4 · Build 5
 
 - Added built-in YouTube ad blocking. Darkelf filters video ads locally and hides promotional cards by default.
