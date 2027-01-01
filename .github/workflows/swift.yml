@@ -4,8 +4,51 @@ permissions:
   contents: read
 jobs:
   build:
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v5
       - name: Build universal app and run reference checks
         run: bash Checks/verify-release.sh
+
+  # Cocoa M1 private bridge v1
+  private-macos-main:
+    name: Private macOS ARM64 validation (main)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'Darkelf-Labs/Darkelf-Cocoa-Browser'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    environment: darkelf-private-macos-ci
+    permissions: {}
+    steps:
+      - name: Dispatch exact Cocoa revision and verify M1 job
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.DARKELF_PRIVATE_ACTIONS_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo "Missing private Actions token"; exit 1; }
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          api() { timeout 60 gh api -H 'X-GitHub-Api-Version: 2026-03-10' "$@"; }
+          repo=Darkelf-Labs/Darkelf-Build-Infrastructure
+          test "$(api repos/$repo --jq .private)" = true
+          wf=476330531
+          run=$(api --method POST "repos/$repo/actions/workflows/$wf/dispatches" -f ref=main -f "inputs[source_sha]=$GITHUB_SHA" -F return_run_details=true --jq .workflow_run_id)
+          [[ "$run" =~ ^[0-9]+$ ]]
+          echo "Private validation $run for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          while (( SECONDS < 5400 )); do
+            data=$(api "repos/$repo/actions/runs/$run")
+            jq -e --arg repo "$repo" --argjson wf "$wf" '.workflow_id==$wf and .repository.full_name==$repo and .event=="workflow_dispatch" and .head_branch=="main"' <<< "$data" >/dev/null
+            jobs=$(api "repos/$repo/actions/runs/$run/jobs?filter=latest&per_page=100")
+            count=$(jq '[.jobs[] | select(.runner_name=="Darkelf-macOS-ARM64" and (.labels | index("darkelf-macos")))] | length' <<< "$jobs")
+            if [[ "$count" == 1 ]]; then
+              job=$(jq '.jobs[] | select(.runner_name=="Darkelf-macOS-ARM64" and (.labels | index("darkelf-macos")))' <<< "$jobs")
+              if [[ $(jq -r .status <<< "$job") == completed ]]; then
+                jq -e '.conclusion=="success" and any(.steps[]; .name=="SwiftLint on Apple Silicon" and .conclusion=="success") and any(.steps[]; (.name|startswith("Universal build")) and .conclusion=="success")' <<< "$job" >/dev/null || { echo "Private build failed or required steps missing"; exit 1; }
+                echo "Verified private ARM64 build and SwiftLint for $GITHUB_SHA"
+                exit 0
+              fi
+            fi
+            [[ $(jq -r .status <<< "$data") != completed ]] || { echo "No verified M1 job"; exit 1; }
+            sleep 30
+          done
+          exit 1
