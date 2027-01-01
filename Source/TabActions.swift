@@ -64,6 +64,7 @@ extension Browser {
         banner = ""
 
         guard let core = privacyCore else {
+            configureSiteAgent(tab.web, for: url)
             tab.web.load(URLRequest(url: url))
             return
         }
@@ -93,6 +94,7 @@ extension Browser {
                 self.privacySanitizedURLs += 1
             }
 
+            self.configureSiteAgent(tab.web, for: cleaned)
             tab.web.load(URLRequest(url: cleaned))
         }
     }

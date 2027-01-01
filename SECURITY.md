@@ -8,12 +8,12 @@ Include the app version, install method, macOS version, CPU architecture, expect
 
 ## Verify the downloaded image
 
-The example uses the published 8.0.3 ARM64 filename. Substitute the exact asset you downloaded.
+The example uses the published 8.0.4 ARM64 filename. Substitute the exact asset you downloaded.
 
 After [checking the checksum](INSTALL.md), use macOS to inspect the disk image. The stapler check requires Xcode tools.
 
 ```bash
-image="$HOME/Downloads/Darkelf-Cocoa-8.0.3-macOS-arm64.dmg"
+image="$HOME/Downloads/Darkelf-Cocoa-8.0.4-macOS-arm64.dmg"
 codesign --verify --verbose=2 "$image"
 xcrun stapler validate "$image"
 spctl --assess --type open --context context:primary-signature --verbose=2 "$image"

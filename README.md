@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/preview-8.0.4-237A57" alt="8.0.4 preview"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/release-8.0.4-237A57" alt="8.0.4"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-24292f?logo=apple" alt="macOS 14 or later">
   <img src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20AppKit-F05138?logo=swift&logoColor=white" alt="SwiftUI and AppKit">
   <img src="https://img.shields.io/badge/WebKit-Native-1861A3" alt="System WebKit">
@@ -20,20 +20,18 @@
   <a href="#install">Install</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#build-from-source">Build from source</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://darkelfbrowser.com">Website</a>
 </p>
 
-## 8.0.4 preview · YouTube playback
+## Built-in YouTube ad blocking
 
-Open YouTube in a regular tab. Darkelf filters recognized video ad instructions and hides selected promotional cards by default. You keep the standard player, captions and fullscreen controls. No extension is required.
+**Darkelf Cocoa 8.0.4 blocks YouTube video ads by default.** It filters player data on your Mac and hides promotional cards. Watch in YouTube’s own player with captions, quality selection and fullscreen controls. No extension or separate player is required.
 
-**Press ⌘, to open Privacy.** Change a switch, then open the video in a **new tab**. Reloading an existing tab keeps its original scripts.
-
-| Control | Default | What changes |
+| Feature | Default | What it does |
 | --- | --- | --- |
-| YouTube ad filtering | On | Processes supported player data locally. Ads can still appear, especially on live streams or when ads are part of the stream. |
-| Skip sponsors with SponsorBlock | Off | Skips community-marked sponsor segments on supported watch pages. The service receives your IP address and a short video hash prefix. |
+| **YouTube ad blocking** | On | Filters video ads and hides promotional cards locally. |
+| **SponsorBlock** | Off | Skips sponsor segments that viewers have marked inside videos. |
 
-Darkelf uses a Safari-style user agent for YouTube compatibility. Other sites use WebKit’s default. The user agent is independent of both switches.
+Press **⌘,** to open **Privacy**. Change **YouTube ad filtering** or **Skip sponsors with SponsorBlock**, then open the video in a **new tab**. SponsorBlock lookups share your IP address and a short video hash prefix with the service.
 
-[8.0.4 highlights](docs/RELEASE-8.0.4.md) · [Playback troubleshooting](docs/YOUTUBE.md) · [Privacy details](PRIVACY.md)
+[What’s new in 8.0.4](docs/RELEASE-8.0.4.md) · [YouTube guide](docs/YOUTUBE.md) · [Privacy details](PRIVACY.md#youtube-and-sponsorblock)
 
 ## Feature highlights
 
@@ -54,15 +52,15 @@ Use the player’s fullscreen button and **Esc** for video. Use **⌃⌘F** for 
 
 ## Install
 
-The 8.0.4 preview describes the development build. For a packaged release, check [GitHub Releases](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest). The following instructions cover 8.0.3.
+See [GitHub Releases](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest) for the latest published installer.
 
-**[Download Darkelf Cocoa 8.0.3](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.3)** · [Verify the DMG](INSTALL.md) · [Build from the tagged source](#build-from-source)
+**[Download Darkelf Cocoa 8.0.4](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.4)** · [Verify the DMG](INSTALL.md) · [Build from the tagged source](#build-from-source)
 
-Darkelf Cocoa runs on **macOS Sonoma 14 or later**. The 8.0.3 DMG requires Apple Silicon.
+Darkelf Cocoa runs on **macOS Sonoma 14 or later**. The 8.0.4 DMG requires Apple Silicon.
 
 ### Homebrew
 
-Check the version with `brew info --cask darkelf-labs/tap/darkelf-cocoa`. If the tap lists an earlier version, use the DMG below for 8.0.3.
+Check the version with `brew info --cask darkelf-labs/tap/darkelf-cocoa`. If the tap lists an earlier version, use the DMG below for 8.0.4.
 
 ```bash
 brew install --cask darkelf-labs/tap/darkelf-cocoa
@@ -98,7 +96,7 @@ To uninstall the app, run `brew uninstall --cask darkelf-labs/tap/darkelf-cocoa`
 
 ### Download the DMG
 
-1. Open the [8.0.3 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.3) and download the `macOS-arm64.dmg` under **Assets**.
+1. Open the [8.0.4 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.4) and download the `macOS-arm64.dmg` under **Assets**.
 2. [Verify the checksum](INSTALL.md), then open the disk image.
 3. Drag **Darkelf** into **Applications**, eject the volume and launch the installed app.
 
@@ -129,10 +127,10 @@ To change the accent color, open the three-line menu beside the address bar and 
 
 ## Build from source
 
-For the 8.0.3 release, with full Xcode selected, run these commands on your Mac. The first build downloads CryptoSwift.
+For the 8.0.4 release, with full Xcode selected, run these commands on your Mac. The first build downloads CryptoSwift.
 
 ```bash
-git clone --branch v8.0.3 --depth 1 https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
+git clone --branch v8.0.4 --depth 1 https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
 cd Darkelf-Cocoa-Browser
 bash build-and-run.command
 ```

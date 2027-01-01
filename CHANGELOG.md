@@ -1,12 +1,12 @@
 # Darkelf Cocoa changes
 
-## 8.0.4 · Preview · Build 5
+## 8.0.4 · Build 5
 
-- Added local YouTube player filtering and promotional card hiding, enabled by default.
+- Added built-in YouTube ad blocking. Darkelf filters video ads locally and hides promotional cards by default.
 - Added optional SponsorBlock skipping for marked sponsor segments. Direct lookups disclose an IP address and a short video hash prefix.
 - Added a Safari-style user agent for YouTube and separate Privacy switches for new tabs.
 - Updated tab disposal to suspend media and close video presentations. Test tab closure separately from switching tabs.
-- Added offline player and sponsor fixtures. See the [release notes](docs/RELEASE-8.0.4.md) for coverage and limitations.
+- Added offline player and sponsor fixtures. See the [release notes](docs/RELEASE-8.0.4.md) for highlights and playback test results.
 
 ## 8.0.3 · Build 4
 

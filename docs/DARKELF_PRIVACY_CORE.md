@@ -35,7 +35,11 @@ tracker blocking.
 
 **Active** indicates that the current tab has installed Privacy Core rules. A zero network rule count is expected in the default configuration. The 153 exception entries explain why the prepared total is higher than the cosmetic rule count. None of these numbers measures ads removed.
 
-The separate [YouTube controls](YOUTUBE.md) are implemented by the browser. Updating the general lists leaves the bundled player scripts unchanged. SponsorBlock has its own opt-in switch.
+## YouTube ad blocking
+
+Darkelf Cocoa 8.0.4 enables [YouTube ad blocking](YOUTUBE.md) by default. The browser filters player data on your Mac and hides promotional cards even when the general network rule count is zero. The player scripts ship with the app and are independent of EasyList and EasyPrivacy updates.
+
+Optional SponsorBlock uses community timestamps to skip sponsor reads. [Privacy settings](../PRIVACY.md#youtube-and-sponsorblock) explain what the service receives.
 
 ## Dependencies
 

@@ -2,7 +2,7 @@
 
 Select full Xcode on macOS 14 or later and allow network access for the first CryptoSwift 1.8.4 fetch.
 
-Use the checkout containing the 8.0.4 implementation (build 5) and run commands from its root. The documentation preview can land separately from the source. Check for the two scripts before building. Install Node.js for the fixture checks.
+Use the checkout containing the 8.0.4 implementation (build 5) and run commands from its root. Check for the two scripts before building. Install Node.js for the fixture checks.
 
 ```bash
 test -s CocoaData/YouTube.js && test -s CocoaData/SponsorBlock.js
