@@ -8,7 +8,7 @@ app=.build/Build/Products/Release/Darkelf.app
 bin="$app/Contents/MacOS/Darkelf"
 archs=$(lipo -archs "$bin")
 for arch in arm64 x86_64; do echo "$archs" | grep -qw "$arch"; done
-test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.0
+test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.1
 codesign --force --sign - "$app"
 codesign --verify --deep --strict "$app"
 "$bin" --verify-pq

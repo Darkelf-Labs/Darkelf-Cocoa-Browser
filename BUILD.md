@@ -1,4 +1,4 @@
-# Build and verify Darkelf Cocoa 8.0.0
+# Build and verify Darkelf Cocoa 8.0.1
 
 From the repository root, select full Xcode on macOS 14 or later and allow network access for the first CryptoSwift 1.8.4 fetch.
 
@@ -14,7 +14,7 @@ set -eu
 xcodebuild -project Darkelf.xcodeproj -scheme Darkelf \
   -configuration Release -destination 'generic/platform=macOS' \
   -derivedDataPath "$PWD/.build" ARCHS="arm64 x86_64" \
-  ONLY_ACTIVE_ARCH=NO MARKETING_VERSION=8.0.0 CODE_SIGNING_ALLOWED=NO build
+  ONLY_ACTIVE_ARCH=NO MARKETING_VERSION=8.0.1 CODE_SIGNING_ALLOWED=NO build
 app="$PWD/.build/Build/Products/Release/Darkelf.app"
 bin="$app/Contents/MacOS/Darkelf"
 archs="$(lipo -archs "$bin")"
@@ -22,7 +22,7 @@ echo "$archs"
 for arch in arm64 x86_64; do
   echo "$archs" | grep -qw "$arch"
 done
-test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.0
+test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.1
 for asset in Darkelf.icns CocoaData/darkelf.png CocoaData/darkelf-mark.png CocoaData/menu.svg; do
   test -s "$app/Contents/Resources/$asset"
 done
