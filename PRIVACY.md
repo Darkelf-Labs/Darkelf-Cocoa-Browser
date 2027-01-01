@@ -1,4 +1,4 @@
-# Privacy in Darkelf Cocoa 8.0.4
+# Privacy in Darkelf Cocoa 8.0.5
 
 ## Choose how to leave a session
 
@@ -36,3 +36,12 @@ Blocking and fingerprint mitigations can miss trackers or interfere with sites. 
 ## MiniAI Sentinel
 
 The panel summarizes activity observed during this session. WebKit can block resources before the browser sees them, so the totals exclude those blocks.
+
+## Build 6 resource integrity
+
+Reviewed JavaScript resources are embedded in compiled Swift
+and verified against their source files.
+
+This improves resource integrity verification. It does not
+establish anonymity or change the disclosed privacy boundaries
+of optional third-party services.
