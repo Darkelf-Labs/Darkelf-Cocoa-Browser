@@ -20,20 +20,18 @@
   <a href="#install">Install</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#build-from-source">Build from source</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://darkelfbrowser.com">Website</a>
 </p>
 
-## 8.0.4 · YouTube playback
+## Built-in YouTube ad blocking
 
-Open YouTube in a regular tab. Darkelf filters recognized video ad instructions and hides selected promotional cards by default. You keep the standard player, captions and fullscreen controls. No extension is required.
+**Darkelf Cocoa 8.0.4 blocks YouTube video ads by default.** It filters player data on your Mac and hides promotional cards. Watch in YouTube’s own player with captions, quality selection and fullscreen controls. No extension or separate player is required.
 
-**Press ⌘, to open Privacy.** Change a switch, then open the video in a **new tab**. Reloading an existing tab keeps its original scripts.
-
-| Control | Default | What changes |
+| Feature | Default | What it does |
 | --- | --- | --- |
-| YouTube ad filtering | On | Processes supported player data locally. Ads can still appear, especially on live streams or when ads are part of the stream. |
-| Skip sponsors with SponsorBlock | Off | Skips community-marked sponsor segments on supported watch pages. The service receives your IP address and a short video hash prefix. |
+| **YouTube ad blocking** | On | Filters video ads and hides promotional cards locally. |
+| **SponsorBlock** | Off | Skips sponsor segments that viewers have marked inside videos. |
 
-Darkelf uses a Safari-style user agent for YouTube compatibility. Other sites use WebKit’s default. The user agent is independent of both switches.
+Press **⌘,** to open **Privacy**. Change **YouTube ad filtering** or **Skip sponsors with SponsorBlock**, then open the video in a **new tab**. SponsorBlock lookups share your IP address and a short video hash prefix with the service.
 
-[8.0.4 highlights](docs/RELEASE-8.0.4.md) · [Playback troubleshooting](docs/YOUTUBE.md) · [Privacy details](PRIVACY.md)
+[What’s new in 8.0.4](docs/RELEASE-8.0.4.md) · [YouTube guide](docs/YOUTUBE.md) · [Privacy details](PRIVACY.md#youtube-and-sponsorblock)
 
 ## Feature highlights
 

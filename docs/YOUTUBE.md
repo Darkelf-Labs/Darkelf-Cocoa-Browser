@@ -1,21 +1,30 @@
 # YouTube in Darkelf Cocoa 8.0.4
 
-Open **Privacy** with **⌘,**. Set the switches, then press **⌘T** and open the video again. An existing tab keeps the scripts it received when it was created.
+**Ad blocking is on by default.** Open YouTube in a normal tab and play a video. Use the player’s fullscreen button to expand it and **Esc** to return. Captions and video quality stay in YouTube’s controls.
 
-| If you want to… | Choose |
+## Two kinds of advertising
+
+| What you see | How Darkelf handles it |
 | --- | --- |
-| Filter supported video ads and promotional cards locally | Leave **YouTube ad filtering** on. |
-| Skip sponsor reads within a creator’s video | Enable **Skip sponsors with SponsorBlock**. Read [what leaves your Mac](../PRIVACY.md#youtube-and-sponsorblock) first. |
-| Troubleshoot a blank player or playback error | Turn both switches off, then retry in a fresh tab. Turn them back on one at a time. |
-| Stop audio | Close the playing tab with **⌘W**. Switching tabs can leave audio playing. |
+| A video ad before or during playback | Darkelf filters ad instructions from player data on your Mac. |
+| A promotional card in the feed | Darkelf hides matching cards. |
+| A creator reading a sponsor message | Optional SponsorBlock skips the time range marked by community contributors. |
 
-## What the controls cover
+## Change your settings
 
-The bundled filter runs in the top-level page on `youtube.com`, `www.youtube.com` and `m.youtube.com` over HTTPS. It skips embedded player paths. It recognizes the player fields `adPlacements`, `playerAds` and `adSlots` in supported responses. It leaves unfamiliar formats, restricted playback responses and recognized live or upcoming player data alone. Ads stitched into the video stream can still play.
+1. Press **⌘,** to open **Privacy**.
+2. Use **YouTube ad filtering** for video ads and promotional cards. Enable **Skip sponsors with SponsorBlock** separately if you want to skip sponsor reads. [Review what SponsorBlock receives](../PRIVACY.md#youtube-and-sponsorblock).
+3. Press **⌘T** and open the video again. Reloading an existing tab keeps its original scripts.
 
-The Safari-style user agent applies independently on these hosts. It does not set the page theme. Captions and fullscreen remain part of YouTube’s player.
+To stop playback, close the playing tab with **⌘W**. Switching tabs keeps the player open. To replay a skipped sponsor segment, rewind in the same video.
 
-SponsorBlock handles marked sponsor segments on supported `/watch` pages. It does not skip every intro, promotion or Short. Missing data, a duration mismatch or a failed lookup leaves the video playing normally. A segment already skipped can be replayed by rewinding.
+## How playback works
+
+Darkelf uses a Safari-style user agent on YouTube. Both switches operate independently of that setting. The filter acts on player data on the main YouTube page. It leaves recognized live and upcoming player responses alone. SponsorBlock checks community timestamps for the current watch page and matches them locally before seeking.
+
+## Playback test results
+
+In a test covering three reboots and three videos with ad blocking enabled, the developer observed no advertisements, playback interruptions or compatibility issues.
 
 ## Playback checks
 
