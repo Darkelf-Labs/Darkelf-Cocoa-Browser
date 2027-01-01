@@ -1,107 +1,107 @@
-<img src="CocoaData/darkelf.png" width="96" alt="Darkelf Cocoa logo">
+<p align="center">
+  <img src="CocoaData/darkelf.png" width="112" alt="Darkelf Cocoa logo">
+</p>
 
-# Darkelf Cocoa Browser 8.0.0
+<h1 align="center">Darkelf Cocoa</h1>
 
-A native macOS browser built with SwiftUI, AppKit and Apple WebKit. Each tab opens with a separate temporary website data store. Browser Lock lets you restrict access when you step away.
+<p align="center">
+  A native macOS browser with a separate browsing session for every tab.<br>
+  Built with SwiftUI, AppKit and Apple WebKit.
+</p>
 
-**macOS 14 or later · Apple Silicon and Intel**
+<p align="center">
+  <a href="https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest"><img src="https://img.shields.io/github/v/release/Darkelf-Labs/Darkelf-Cocoa-Browser?label=Download" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-24292f?logo=apple" alt="macOS 14 or later">
+  <a href="https://github.com/Darkelf-Labs/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-Cask-FBB040?logo=homebrew&logoColor=white" alt="Homebrew cask"></a>
+</p>
 
-[Homebrew](#install-with-homebrew) · [Download 8.0.0](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.0) · [Installation](INSTALL.md) · [Changes](CHANGELOG.md) · [Website](https://darkelfbrowser.com)
+<p align="center">
+  <a href="#install">Install</a> · <a href="#how-tabs-work">How tabs work</a> · <a href="#shortcuts">Shortcuts</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://darkelfbrowser.com">Website</a>
+</p>
 
-## Install with Homebrew
+## Install
 
-[![Homebrew](https://img.shields.io/badge/Homebrew-Install-FBB040?logo=homebrew)](https://github.com/Darkelf-Labs/homebrew-tap)
-[![Swift](https://img.shields.io/badge/Swift-Native-F05138?logo=swift&logoColor=white)](https://www.swift.org/)
-[![macOS](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest)
-[![Release](https://img.shields.io/github/v/release/Darkelf-Labs/Darkelf-Cocoa-Browser)](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Darkelf-Labs/Darkelf-Cocoa-Browser/total)](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases)
+Darkelf Cocoa runs on **macOS Sonoma 14 or later**. The same universal app works on Apple Silicon and Intel Macs. Choose one installation method.
 
-### Installation
+### Homebrew
 
 ```bash
 brew install --cask darkelf-labs/tap/darkelf-cocoa
-```
-
-### Launch
-
-```bash
 open -a Darkelf
 ```
 
-### Update
+<details>
+<summary>Trust the cask, manage an existing installation or upgrade</summary>
+
+If Homebrew asks for trust, review the [cask definition](https://github.com/Darkelf-Labs/homebrew-tap/blob/main/Casks/darkelf-cocoa.rb). If you trust it, run the following command and retry installation.
 
 ```bash
-brew update
-brew upgrade --cask darkelf-labs/tap/darkelf-cocoa
+brew trust --cask darkelf-labs/tap/darkelf-cocoa
 ```
 
-### Adopt an existing identical installation
+If you already installed an identical copy from the DMG, let Homebrew manage it.
 
 ```bash
 brew install --cask --adopt darkelf-labs/tap/darkelf-cocoa
 ```
 
-### Verify installation
+Check the installed version and upgrade.
 
 ```bash
 brew list --cask --versions darkelf-cocoa
+brew update
+brew upgrade --cask darkelf-labs/tap/darkelf-cocoa
 ```
 
-### Uninstall
+To uninstall the app, run `brew uninstall --cask darkelf-labs/tap/darkelf-cocoa`.
 
-```bash
-brew uninstall --cask darkelf-labs/tap/darkelf-cocoa
-```
+</details>
 
-[Official Darkelf Labs Homebrew Tap](https://github.com/Darkelf-Labs/homebrew-tap)
+### Download the DMG
 
-## Direct DMG Installation
+1. Open the [latest release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest) and download the universal `.dmg` under **Assets**.
+2. [Verify the checksum](INSTALL.md), then open the disk image.
+3. Drag **Darkelf** into **Applications**, eject the volume and launch the installed app.
 
-Download the signed and notarized universal macOS application.
+## How tabs work
 
-[Download Latest Release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest)
+Sign in to a site in one tab, then press **⌘T** and visit the same site in the new tab. The new tab starts with its own temporary WebKit data store, so it won’t inherit the first tab’s sign-in cookies. You can use two accounts side by side without switching profiles.
 
-## System Requirements
-
-| Component | Details |
-|---|---|
-| macOS | 14 Sonoma or later |
-| Apple Silicon | ARM64 |
-| Intel | x86_64 |
-| Architecture | Universal |
-| Language | Swift |
-| Interface | SwiftUI and AppKit |
-| Engine | Apple WebKit |
-| Distribution | Homebrew and DMG |
-| Signing | Apple Developer ID |
-| Notarization | Apple notarized |
-
-## Using 8.0.0
-
-Open the three-line menu beside the address field and choose **Appearance**. The active tab, browser icons and menu highlights follow the accent. Sites can supply their own favicon. The shield appears when an icon is unavailable.
-
-Press **⌘F** to search the current page. Enter a term, press Return to search and press Escape to close the Find bar. About opens in a glass panel inside the browser. Right-click a page for navigation commands or the address field for editing commands.
-
-| Action | Shortcut |
+| When you want to… | What to do |
 | --- | --- |
-| Focus the address field | ⌘L |
+| Keep a page handy for this session | Press **⌘D** to bookmark it. **⇧⌘B** shows the bookmarks bar. |
+| Step away and keep your tabs open | Enable **Browser Lock** and choose **Lock now**. Use macOS authentication to return. |
+| Clear the current session | Choose **End session and start fresh** in the wipe panel. This closes tabs, clears session bookmarks and cancels transfers. |
+
+**Saved downloads, snapshots and persistent preferences survive a session wipe.** Websites can still see your network address and recognize accounts you sign in to. See [Privacy](PRIVACY.md) for data handling and [Security](SECURITY.md) for limitations and reporting.
+
+## Shortcuts
+
+| Action | Keys |
+| --- | --- |
+| Focus the address bar | ⌘L |
 | Open or close a tab | ⌘T / ⌘W |
+| Find on the page | ⌘F, then Return to search or Esc to close |
 | Reload | ⌘R |
-| Toggle a bookmark | ⌘D |
-| Show or hide the bookmarks bar | ⇧⌘B |
-| Paste and go | ⇧⌘V |
+| Paste and go immediately | ⇧⌘V |
 | Open privacy controls | ⌘, |
-| Open MiniAI | ⌥⌘I |
+| Open MiniAI Sentinel | ⌥⌘I |
 | Toggle full screen | ⌃⌘F |
 
-## Privacy and compatibility
+To change the accent color, open the three-line menu beside the address bar and choose **Appearance**. The active tab, browser icons and menu highlights follow your selection. When a site has no usable favicon, its tab shows the Darkelf shield.
 
-WebKit renders pages using the version supplied with macOS. Site behavior, media playback and content filtering can vary. Websites can still see your network address. Files you save survive a session wipe.
+## Build from source
 
-Read [Privacy](PRIVACY.md) for data handling and [Security](SECURITY.md) for protection limits and reporting.
+The `main` branch contains **8.0.1**. For a packaged build, use the [published releases](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases).
 
-## Development
+With full Xcode selected, run these commands on your Mac. The first build downloads CryptoSwift.
 
-[Build and verify](BUILD.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+```bash
+git clone https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
+cd Darkelf-Cocoa-Browser
+bash build-and-run.command
+```
+
+[Build and verification guide](BUILD.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 Darkelf Labs distributes Darkelf Cocoa under [LGPL-3.0-or-later](LICENSE).
