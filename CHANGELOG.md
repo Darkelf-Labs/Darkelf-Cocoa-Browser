@@ -1,5 +1,19 @@
 # Darkelf Cocoa changes
 
+## 8.0.4 · Preview · Build 5
+
+- Added local YouTube player filtering and promotional card hiding, enabled by default.
+- Added optional SponsorBlock skipping for marked sponsor segments. Direct lookups disclose an IP address and a short video hash prefix.
+- Added a Safari-style user agent for YouTube and separate Privacy switches for new tabs.
+- Updated tab disposal to suspend media and close video presentations. Test tab closure separately from switching tabs.
+- Added offline player and sponsor fixtures. See the [release notes](docs/RELEASE-8.0.4.md) for coverage and limitations.
+
+## 8.0.3 · Build 4
+
+- Integrated Darkelf Privacy Core with native WebKit filtering, partitioned cosmetic rules and site exceptions.
+- Added protection status and refresh controls. Broad Privacy Core network filtering defaults to off for site compatibility.
+- Distributed an Apple Silicon DMG. [Release and checksum](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.3)
+
 ## 8.0.2
 
 [Release and checksum](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.2) · [Installation](INSTALL.md)

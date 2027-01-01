@@ -1,4 +1,4 @@
-# Privacy in Darkelf Cocoa 8.0.3
+# Privacy in Darkelf Cocoa 8.0.4
 
 ## Choose how to leave a session
 
@@ -20,6 +20,14 @@ Browser Lock uses macOS authentication to restrict access to the running interfa
 - Search terms submitted through the address bar go to the search provider. Paste and Go submits clipboard content immediately.
 - A tab can request a site icon from the page origin. The favicon request omits credentials. A failed lookup leaves the shield in place.
 - Updating an optional filter subscription contacts its provider.
+
+## YouTube and SponsorBlock
+
+The 8.0.4 player filter runs locally. Standard YouTube and Google requests still occur. YouTube receives a Safari-style user agent and can associate viewing with a signed-in account. Filtering does not make viewing anonymous.
+
+**SponsorBlock starts off.** If you turn it on, a supported playing video can trigger an HTTPS request to `sponsor.ajay.app`. Darkelf sends the first four hexadecimal characters of a SHA-256 hash of the video ID. It compares the returned candidates with the full ID locally. The service can see your IP address, timing and prefix, which may reveal what you watched. This request uses a separate ephemeral session without browser cookies.
+
+Both switches persist across launches. To stop sponsor lookups, turn the switch off. Close existing playback tabs and open a fresh tab to discard scripts and any previously loaded segments. [How the controls work](docs/YOUTUBE.md)
 
 ## Limits
 
