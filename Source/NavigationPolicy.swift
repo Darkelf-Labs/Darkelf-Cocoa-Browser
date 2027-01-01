@@ -7,6 +7,22 @@ import WebKit
 import DarkelfPrivacyCore
 
 extension Browser {
+    private static let youtubeSafariUA: String = {
+        let version = Bundle(path: "/Applications/Safari.app")?
+            .object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        let parts = (version ?? "").split(separator: ".").prefix(2).compactMap { Int($0) }
+        let token = parts.count == 2 ? parts.map { String($0) }.joined(separator: ".") : "26.5"
+        return "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) AppleWebKit/605.1.15 "
+            + "(KHTML, like Gecko) Version/\(token) Safari/605.1.15"
+    }()
+
+    func configureSiteAgent(_ web: WKWebView, for url: URL) {
+        let youtube = url.scheme == "https" &&
+            ["youtube.com", "www.youtube.com", "m.youtube.com"].contains(url.host?.lowercased() ?? "")
+        let agent = youtube ? Self.youtubeSafariUA : nil
+        if web.customUserAgent != agent { web.customUserAgent = agent }
+    }
+
     func webView(
         _ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
         preferences: WKWebpagePreferences,
@@ -23,6 +39,7 @@ extension Browser {
             in: CharacterSet(charactersIn: "."))
         let main = action.targetFrame?.isMainFrame == true
         if url.absoluteString == "about:blank" {
+            if main { configureSiteAgent(webView, for: url) }
             finish(.allow)
             return
         }
@@ -141,6 +158,7 @@ extension Browser {
             finish(.download)
             return
         }
+        if main { configureSiteAgent(tab.web, for: url) }
         finish(.allow)
     }
     func webView(

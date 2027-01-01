@@ -1,6 +1,6 @@
 # Darkelf Cocoa changes
 
-## 8.0.4 · Preview · Build 5
+## 8.0.4 · Build 5
 
 - Added local YouTube player filtering and promotional card hiding, enabled by default.
 - Added optional SponsorBlock skipping for marked sponsor segments. Direct lookups disclose an IP address and a short video hash prefix.

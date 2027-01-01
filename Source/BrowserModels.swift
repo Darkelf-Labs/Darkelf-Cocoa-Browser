@@ -57,7 +57,17 @@ enum Panel: String, CaseIterable, Identifiable {
     }
     func dispose() {
         observations.removeAll()
+
+        // Permanently suspend media in disposed tabs.
+        web.setAllMediaPlaybackSuspended(true, completionHandler: nil)
+        web.closeAllMediaPresentations(completionHandler: nil)
         web.stopLoading()
+
+        // Remove the isolated SponsorBlock bridge.
+        web.configuration.userContentController.removeScriptMessageHandler(
+            forName: "segments",
+            contentWorld: WKContentWorld.world(name: "DarkelfSponsor")
+        )
         web.navigationDelegate = nil
         web.uiDelegate = nil
         web.configuration.userContentController.removeScriptMessageHandler(

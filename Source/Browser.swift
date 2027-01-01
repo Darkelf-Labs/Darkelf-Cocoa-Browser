@@ -10,6 +10,12 @@ import DarkelfPrivacyCore
 final class Browser: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelegate,
     WKDownloadDelegate {
 
+    @Published var youtubeProtection = UserDefaults.standard.object(forKey: "dpcYTAds") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(youtubeProtection, forKey: "dpcYTAds") }
+    }
+    @Published var sponsorSkip = UserDefaults.standard.bool(forKey: "dpcSponsorSkip") {
+        didSet { UserDefaults.standard.set(sponsorSkip, forKey: "dpcSponsorSkip") }
+    }
     let privacyCoreVersion = "1.0.0-dev"
 
     @Published var privacyBusy = false
@@ -234,6 +240,16 @@ extension Browser {
             controller.addUserScript(
                 WKUserScript(source: source, injectionTime: time, forMainFrameOnly: main))
         }
+        if youtubeProtection, let script = try? Assets.text("YouTube.js") {
+            inject(script, .atDocumentStart, true)
+        }
+        if sponsorSkip, let script = try? Assets.text("SponsorBlock.js") {
+            let world = WKContentWorld.world(name: "DarkelfSponsor")
+            controller.addScriptMessageHandler(DarkelfSegments(browser: self),
+                contentWorld: world, name: "segments")
+            controller.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentEnd,
+                forMainFrameOnly: true, in: world))
+        }
         inject(payloads["Preview"]!, .atDocumentEnd)
         // Desktop compatibility: derived material only, never native roots or session salts.
         inject("window.__darkelf_pq_seed_hex = \"\(identity.canvas)\";", .atDocumentStart)
@@ -424,4 +440,69 @@ extension Browser {
         }
     }
 
+}
+
+// Isolated-world bridge. Accept a four-hex-character prefix, never a caller-supplied URL.
+private final class DarkelfNoRedirect: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask,
+        willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
+        completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+}
+
+@MainActor private final class DarkelfSegments: NSObject, WKScriptMessageHandlerWithReply {
+    weak var browser: Browser?
+    private var last = Date.distantPast
+    private let session: URLSession
+    init(browser: Browser) {
+        self.browser = browser
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.httpShouldSetCookies = false
+        cfg.httpCookieStorage = nil
+        cfg.urlCredentialStorage = nil
+        cfg.urlCache = nil
+        cfg.timeoutIntervalForResource = 8
+        session = URLSession(configuration: cfg, delegate: DarkelfNoRedirect(), delegateQueue: nil)
+        super.init()
+    }
+    deinit { session.invalidateAndCancel() }
+
+    func userContentController(_ controller: WKUserContentController,
+        didReceive message: WKScriptMessage,
+        replyHandler: @escaping (Any?, String?) -> Void) {
+        let origin = message.frameInfo.securityOrigin
+        guard let browser, browser.sponsorSkip, browser.javascript, !browser.locked,
+            message.frameInfo.isMainFrame, origin.protocol == "https",
+            ["youtube.com", "www.youtube.com", "m.youtube.com"].contains(origin.host),
+            origin.port == 0 || origin.port == 443,
+            let prefix = message.body as? String, prefix.utf8.count == 4,
+            prefix.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
+            Date().timeIntervalSince(last) > 1,
+            let url = URL(string: "https://sponsor.ajay.app/api/skipSegments/" + prefix +
+                "?categories=%5B%22sponsor%22%5D&actionTypes=%5B%22skip%22%5D")
+        else { replyHandler("[]", nil); return }
+        last = Date()
+        Task { @MainActor in
+            var result = "[]"
+            defer { replyHandler(result, nil) }
+            do {
+                guard let data = try await Self.read(session, url) else { return }
+                guard browser.sponsorSkip, !browser.locked else { return }
+                result = String(data: data, encoding: .utf8) ?? "[]"
+            } catch { return }
+        }
+    }
+
+    private nonisolated static func read(_ session: URLSession, _ url: URL) async throws -> Data? {
+        let (bytes, response) = try await session.bytes(from: url)
+        guard (response as? HTTPURLResponse)?.statusCode == 200,
+            response.expectedContentLength <= 2097152 else { return nil }
+        var data = Data()
+        for try await byte in bytes {
+            guard data.count < 2097152 else { return nil }
+            data.append(byte)
+        }
+        return data
+    }
 }

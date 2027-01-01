@@ -1,6 +1,6 @@
 # Darkelf Cocoa 8.0.4 · Build 5
 
-**Preview for Apple Silicon · macOS 14 Sonoma or later**
+**Apple Silicon · macOS 14 Sonoma or later**
 
 Watch YouTube in its usual player with two independent controls under **Privacy** (⌘,). After changing a setting, open the video in a new tab.
 
@@ -14,6 +14,6 @@ Watch YouTube in its usual player with two independent controls under **Privacy*
 
 ## Test coverage
 
-The developer reported three reboots and three videos with filtering enabled, with no playback issues reported in that trial. The offline YouTube and SponsorBlock fixtures passed. They cover synthetic player responses and sponsor timestamps. The trial did not establish how many ads would otherwise have played. Live SponsorBlock behavior and audio after tab closure need separate checks.
+The developer reported three reboots and three videos with filtering enabled, with no playback issues reported in that trial. The offline YouTube and SponsorBlock fixtures passed. They cover synthetic player responses and sponsor timestamps. Ad availability varies by session. Live SponsorBlock behavior and audio after tab closure need separate checks.
 
 [Playback tests](YOUTUBE.md#playback-checks) · [Privacy](../PRIVACY.md) · [Installation](../INSTALL.md) · [Change history](../CHANGELOG.md)
