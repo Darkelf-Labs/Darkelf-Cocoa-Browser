@@ -1,4 +1,4 @@
-# Contributing to Darkelf Cocoa 8.0.3
+# Contributing to Darkelf Cocoa 8.0.4
 
 Start with the [build guide](BUILD.md). Include the commit and Xcode version when reporting build problems.
 
@@ -28,3 +28,9 @@ For the Swift edition, run the reference checks when changing identity logic. Re
 ## Video regression check
 
 Test the player fullscreen button and Escape on YouTube, ESPN and an embedded player that permits fullscreen. Check window fullscreen separately with ⌃⌘F.
+
+## Playback changes
+
+Use Node.js to run `node Checks/youtube.cjs` and `node Checks/sponsor.cjs` from an 8.0.4 checkout. Add a synthetic regression fixture for each parser change. Keep unrelated hosts and unknown response formats unchanged.
+
+Report live results separately from fixture results. Include the two switch settings, whether you used a fresh tab, and whether playback stopped on close. Follow the [playback checklist](docs/YOUTUBE.md#playback-checks). Omit account details, cookies, private URLs and viewing history.

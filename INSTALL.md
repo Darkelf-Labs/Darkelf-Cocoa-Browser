@@ -1,14 +1,18 @@
-# Install Darkelf Cocoa 8.0.3
+# Install Darkelf Cocoa
 
-One universal app supports Apple Silicon and Intel Macs running macOS Sonoma 14 or later. Choose one installation method.
+Use an Apple Silicon Mac running macOS 14 Sonoma or later for the ARM64 download. Check [GitHub Releases](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest) for the published version and matching assets.
 
-## Install or upgrade from the DMG
+## 8.0.4 preview
 
-1. Open the [8.0.3 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.3). Under **Assets**, download `Darkelf-Cocoa-8.0.3-macOS-universal.dmg` and the matching `.dmg.sha256` into Downloads.
+The new [YouTube controls](docs/YOUTUBE.md) require 8.0.4. For a source checkout, follow the [build guide](BUILD.md). For a packaged install, wait until both the DMG and its checksum appear together. Match the version in About to the release you selected.
+
+## 8.0.3 download example
+
+1. Open the [8.0.3 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.3). Under **Assets**, download `Darkelf-Cocoa-8.0.3-macOS-arm64.dmg` and the matching `.dmg.sha256` into Downloads.
 2. In Terminal, run the following check. Continue only when it prints **OK**.
 
 ```bash
-cd "$HOME/Downloads" && shasum -a 256 -c Darkelf-Cocoa-8.0.3-macOS-universal.dmg.sha256
+cd "$HOME/Downloads" && shasum -a 256 -c Darkelf-Cocoa-8.0.3-macOS-arm64.dmg.sha256
 ```
 
 3. Quit Darkelf. Open the disk image and drag Darkelf into Applications. Replace your previous copy if prompted.

@@ -1,12 +1,13 @@
-# Build and verify Darkelf Cocoa 8.0.3
+# Build and verify Darkelf Cocoa 8.0.4
 
 Select full Xcode on macOS 14 or later and allow network access for the first CryptoSwift 1.8.4 fetch.
 
-To reproduce the release, start from [v8.0.3](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/tree/v8.0.3). Run commands from the project root.
+Use the checkout containing the 8.0.4 implementation (build 5) and run commands from its root. The documentation preview can land separately from the source. Check for the two scripts before building. Install Node.js for the fixture checks.
 
 ```bash
-git clone --branch v8.0.3 --depth 1 https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
-cd Darkelf-Cocoa-Browser
+test -s CocoaData/YouTube.js && test -s CocoaData/SponsorBlock.js
+node Checks/youtube.cjs
+node Checks/sponsor.cjs
 git rev-parse HEAD
 ```
 
@@ -14,7 +15,7 @@ For a local build, signature check, reference test and launch, run `bash build-a
 
 ## Source checks
 
-With SwiftLint installed, run `swiftlint lint --strict --no-cache Source`. Run `bash Checks/verify-release.sh` for the universal build, ad hoc signature and reference checks. The script also runs the Node fixtures when Node is available.
+With SwiftLint installed, run `swiftlint lint --strict --no-cache Source`. Run `bash Checks/verify-release.sh` for the universal build, ad hoc signature and reference checks. The YouTube and SponsorBlock fixtures use synthetic data. Follow the [manual playback checks](docs/YOUTUBE.md#playback-checks) on a Mac.
 
 ## Universal build check
 
@@ -26,7 +27,7 @@ set -eu
 xcodebuild -project Darkelf.xcodeproj -scheme Darkelf \
   -configuration Release -destination 'generic/platform=macOS' \
   -derivedDataPath "$PWD/.build" ARCHS="arm64 x86_64" \
-  ONLY_ACTIVE_ARCH=NO MARKETING_VERSION=8.0.3 CODE_SIGNING_ALLOWED=NO build
+  ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build
 app="$PWD/.build/Build/Products/Release/Darkelf.app"
 bin="$app/Contents/MacOS/Darkelf"
 archs="$(lipo -archs "$bin")"
@@ -34,9 +35,9 @@ echo "$archs"
 for arch in arm64 x86_64; do
   echo "$archs" | grep -qw "$arch"
 done
-test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.3
-test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = 3
-for asset in Darkelf.icns CocoaData/darkelf.png CocoaData/darkelf-mark.png CocoaData/menu.svg; do
+test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.4
+test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = 5
+for asset in CocoaData/YouTube.js CocoaData/SponsorBlock.js Darkelf.icns CocoaData/darkelf.png CocoaData/darkelf-mark.png CocoaData/menu.svg; do
   test -s "$app/Contents/Resources/$asset"
 done
 )
@@ -47,7 +48,7 @@ Run `.build/Build/Products/Release/Darkelf.app/Contents/MacOS/Darkelf --verify-p
 ## Distribution checklist
 
 - Match the source revision, About panel and bundle version. Review release entitlements and exclude debug access.
-- Sign the distribution app with Developer ID and hardened runtime. Confirm notarization acceptance and staple the ticket before packaging.
-- Include the app, an Applications shortcut and the volume icon. Sign, notarize and staple the final DMG. Validate the ticket with `xcrun stapler validate` followed by the image path.
-- Generate the SHA-256 sidecar after stapling. Download a fresh copy, compare the digest, mount it and test installation on both architectures. Verify the volume logo, installed app icon and in-app artwork.
+- Sign the distribution app with Developer ID and hardened runtime. Verify its signature and entitlements before packaging.
+- Use the volume name `Darkelf Cocoa 8.0.4`. Include Darkelf.app, an Applications shortcut and the custom volume icon. Check the local DMG icon separately. Sign, notarize and staple the final DMG. Validate the ticket with `xcrun stapler validate` followed by the image path.
+- Generate the SHA-256 sidecar after stapling. Download a fresh copy, compare the digest, mount it and test installation on Apple Silicon. The universal source check above covers a separate build. Verify the volume logo, installed app icon and in-app artwork.
 - Publish matching source, dependency notices, DMG and checksum together. Keep signing credentials and submission logs private.

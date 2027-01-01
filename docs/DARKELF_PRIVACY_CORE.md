@@ -31,6 +31,12 @@ preserve website compatibility.
 Cosmetic filtering is not equivalent to network-level
 tracker blocking.
 
+## Reading the Privacy panel in 8.0.4
+
+**Active** indicates that the current tab has installed Privacy Core rules. A zero network rule count is expected in the default configuration. The 153 exception entries explain why the prepared total is higher than the cosmetic rule count. None of these numbers measures ads removed.
+
+The separate [YouTube controls](YOUTUBE.md) are implemented by the browser. Updating the general lists leaves the bundled player scripts unchanged. SponsorBlock has its own opt-in switch.
+
 ## Dependencies
 
 Darkelf Privacy Core has no external Swift package

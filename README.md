@@ -2,7 +2,7 @@
   <img src="CocoaData/darkelf.png" width="112" alt="Darkelf Cocoa logo">
 </p>
 
-<h1 align="center">Darkelf Cocoa 8.0.3</h1>
+<h1 align="center">Darkelf Cocoa</h1>
 
 <p align="center">
   <strong>One browser window. Separate sign-ins in every tab.</strong><br>
@@ -10,15 +10,30 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/source-8.0.3-237A57" alt="Source version 8.0.3"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/preview-8.0.4-237A57" alt="8.0.4 preview"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-24292f?logo=apple" alt="macOS 14 or later">
   <img src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20AppKit-F05138?logo=swift&logoColor=white" alt="SwiftUI and AppKit">
-  <img src="https://img.shields.io/badge/WebKit-Universal-1861A3" alt="WebKit on Apple Silicon and Intel">
+  <img src="https://img.shields.io/badge/WebKit-Native-1861A3" alt="System WebKit">
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#build-from-source">Build 8.0.3</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://darkelfbrowser.com">Website</a>
+  <a href="#install">Install</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#build-from-source">Build from source</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://darkelfbrowser.com">Website</a>
 </p>
+
+## 8.0.4 preview · YouTube playback
+
+Open YouTube in a regular tab. Darkelf filters recognized video ad instructions and hides selected promotional cards by default. You keep the standard player, captions and fullscreen controls. No extension is required.
+
+**Press ⌘, to open Privacy.** Change a switch, then open the video in a **new tab**. Reloading an existing tab keeps its original scripts.
+
+| Control | Default | What changes |
+| --- | --- | --- |
+| YouTube ad filtering | On | Processes supported player data locally. Ads can still appear, especially on live streams or when ads are part of the stream. |
+| Skip sponsors with SponsorBlock | Off | Skips community-marked sponsor segments on supported watch pages. The service receives your IP address and a short video hash prefix. |
+
+Darkelf uses a Safari-style user agent for YouTube compatibility. Other sites use WebKit’s default. The user agent is independent of both switches.
+
+[8.0.4 highlights](docs/RELEASE-8.0.4.md) · [Playback troubleshooting](docs/YOUTUBE.md) · [Privacy details](PRIVACY.md)
 
 ## Feature highlights
 
@@ -26,24 +41,24 @@
 | --- | --- |
 | **Isolated tabs** | Sign in to work and personal accounts side by side. Each tab has its own temporary WebKit store for cookies and site data. |
 | **MiniAI Sentinel** | Press **⌥⌘I** to see tracker matches, blocked requests, fingerprinting hints and bursts of login activity. |
-| **Content filtering** | Use built-in rules, enable supported EasyList rules and refresh the subscription from the browser. |
+| **[Darkelf Privacy Core](docs/DARKELF_PRIVACY_CORE.md)** | Check protection on the active tab. The default configuration applies cosmetic rules and exceptions alongside built-in browser protections. |
 | **Navigation controls** | Open a new tab when the host changes or turn off JavaScript for pages. |
 | **Browser Lock** | Lock the window immediately, after ten minutes or when minimized. Return with macOS authentication and keep your tabs open. |
 | **Session wipe** | Close tabs, cancel transfers and clear session bookmarks and counters in one action. |
 | **Snapshots and downloads** | Save the visible page as a PNG and review download checksums during the session. |
 | **Native Mac interface** | Search with the inline Find bar, identify tabs by favicon and customize accent colors across tabs, icons and menus. Open About in a glass panel inside the window. |
 
-### What changed in 8.0.3
+### Two ways to go fullscreen
 
-Use the video player’s fullscreen button to expand supported videos. Press **Esc** to return to the page. **⌃⌘F** still controls the browser window.
-
-The window title is hidden beside the macOS controls. MiniAI Sentinel now explains which activity its session counters include. [Full changelog](CHANGELOG.md)
+Use the player’s fullscreen button and **Esc** for video. Use **⌃⌘F** for the whole browser window. An embedded player needs permission from its host page.
 
 ## Install
 
+The 8.0.4 preview describes the development build. For a packaged release, check [GitHub Releases](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest). The following instructions cover 8.0.3.
+
 **[Download Darkelf Cocoa 8.0.3](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.3)** · [Verify the DMG](INSTALL.md) · [Build from the tagged source](#build-from-source)
 
-Darkelf Cocoa runs on **macOS Sonoma 14 or later**. The same universal app works on Apple Silicon and Intel Macs.
+Darkelf Cocoa runs on **macOS Sonoma 14 or later**. The 8.0.3 DMG requires Apple Silicon.
 
 ### Homebrew
 
@@ -83,7 +98,7 @@ To uninstall the app, run `brew uninstall --cask darkelf-labs/tap/darkelf-cocoa`
 
 ### Download the DMG
 
-1. Open the [8.0.3 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.3) and download the universal `.dmg` under **Assets**.
+1. Open the [8.0.3 release](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/tag/v8.0.3) and download the `macOS-arm64.dmg` under **Assets**.
 2. [Verify the checksum](INSTALL.md), then open the disk image.
 3. Drag **Darkelf** into **Applications**, eject the volume and launch the installed app.
 
@@ -114,7 +129,7 @@ To change the accent color, open the three-line menu beside the address bar and 
 
 ## Build from source
 
-With full Xcode selected, run these commands on your Mac. The first build downloads CryptoSwift.
+For the 8.0.3 release, with full Xcode selected, run these commands on your Mac. The first build downloads CryptoSwift.
 
 ```bash
 git clone --branch v8.0.3 --depth 1 https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser.git
