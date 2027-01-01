@@ -132,9 +132,23 @@ struct AboutCard: View {
                         as? String ?? "8.0.2"))
             Text("Private browsing for macOS").font(.headline)
             Text("Swift • AppKit • Apple WebKit").foregroundStyle(.secondary)
+
+            Label("Darkelf Privacy Core", systemImage: "shield.checkered")
+                .font(.headline)
+                .foregroundStyle(browser.tint)
+
+            Text("Privacy Core " + browser.privacyCoreVersion)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            Text(browser.privacyCore?.status().ready == true
+                 ? "Native privacy database ready"
+                 : "Privacy database unavailable")
+                .font(.caption)
+                .foregroundStyle(.secondary)
             Text("Developed by Dr. Kevin Moore").foregroundStyle(.secondary)
             Button("Close") { browser.aboutVisible = false }.keyboardShortcut(.cancelAction)
-        }.frame(width: 470, height: 360)
+        }.frame(width: 470, height: 450)
             .background(Color.black.opacity(0.72), in: RoundedRectangle(cornerRadius: 16))
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
             .clipShape(RoundedRectangle(cornerRadius: 16))
@@ -144,5 +158,190 @@ struct AboutCard: View {
                     .allowsHitTesting(false)
             )
             .preferredColorScheme(.dark)
+    }
+}
+
+struct PrivacyCoreShield: View {
+
+    @ObservedObject var browser: Browser
+    @State private var visible = false
+    @State private var hovering = false
+
+    var body: some View {
+        Button {
+            visible.toggle()
+        } label: {
+            Image(systemName: browser.privacyActive
+                  ? "checkmark.shield.fill"
+                  : "shield")
+                .font(.system(size: 16, weight: .medium))
+                .foregroundStyle(
+                    browser.privacyActive ? Color.green : Color.gray
+                )
+                .frame(width: 32, height: 32)
+                .background(
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(Color.green.opacity(hovering ? 0.14 : 0))
+                )
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+        .help("Darkelf Privacy Core: " + browser.privacyLabel)
+        .accessibilityLabel("Darkelf Privacy Core")
+        .popover(isPresented: $visible, arrowEdge: .bottom) {
+            VStack(alignment: .leading, spacing: 14) {
+
+                Label(
+                    "Darkelf Privacy Core",
+                    systemImage: "shield.checkered"
+                )
+                .font(.title3.bold())
+                .foregroundStyle(browser.tint)
+
+                Text("Native WebKit protection")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                Divider()
+
+                PrivacyCoreDetails(browser: browser)
+
+                Divider()
+
+                Button("Privacy & Security Settings") {
+                    visible = false
+                    browser.panel = .privacy
+                }
+                .buttonStyle(.bordered)
+
+            }
+            .padding(18)
+            .frame(width: 320)
+            .background(Color.black.opacity(0.88))
+            .preferredColorScheme(.dark)
+        }
+    }
+}
+
+struct PrivacyCoreDetails: View {
+
+    @ObservedObject var browser: Browser
+
+    private func metric(
+        _ label: String,
+        _ value: String
+    ) -> some View {
+        HStack {
+            Text(label)
+                .foregroundStyle(.secondary)
+            Spacer()
+            Text(value)
+                .monospacedDigit()
+        }
+        .font(.system(size: 12))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+
+            Label(
+                browser.privacyLabel,
+                systemImage: browser.privacyActive
+                    ? "checkmark.shield.fill" : "shield"
+            )
+            .foregroundStyle(
+                browser.privacyActive ? Color.green : Color.gray
+            )
+            .font(.headline)
+
+            metric(
+                "Website",
+                browser.page?.web.url?.host ?? "Home"
+            )
+
+            metric(
+                "Privacy Core",
+                browser.privacyCoreVersion
+            )
+
+            metric(
+                "Installed rules",
+                browser.privacyInstalledRules.formatted()
+            )
+
+            metric(
+                "Cosmetic database",
+                (browser.privacyCore?.status().cosmeticRules ?? 0)
+                    .formatted()
+            )
+
+            metric(
+                "Network database",
+                (browser.privacyCore?.status().networkRules ?? 0)
+                    .formatted()
+            )
+
+            metric(
+                "URLs sanitized this session",
+                browser.privacySanitizedURLs.formatted()
+            )
+
+            Text("Network filtering remains disabled by default for website compatibility.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            Divider()
+
+            Button(
+                browser.privacyActive
+                    ? "Disable protection for this website"
+                    : "Enable protection for this website"
+            ) {
+                browser.changePrivacySite(!browser.privacyActive)
+            }
+            .disabled(
+                browser.privacyBusy ||
+                browser.page?.web.url?.host == nil
+            )
+
+            Button("Enable global protection") {
+                browser.changePrivacyGlobal(true)
+            }
+            .disabled(browser.privacyBusy)
+
+            Button("Disable global protection") {
+                browser.changePrivacyGlobal(false)
+            }
+            .disabled(browser.privacyBusy)
+
+            Toggle(
+                "Automatic filter updates",
+                isOn: Binding(
+                    get: { browser.privacyAutomatic },
+                    set: { browser.changePrivacyAutomatic($0) }
+                )
+            )
+
+            Button {
+                browser.updatePrivacyDatabase()
+            } label: {
+                Label(
+                    "Update filter databases",
+                    systemImage: "arrow.clockwise"
+                )
+            }
+            .disabled(browser.privacyBusy)
+
+            if browser.privacyBusy {
+                ProgressView()
+                    .controlSize(.small)
+            }
+
+            if !browser.privacyMessage.isEmpty {
+                Text(browser.privacyMessage)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 }

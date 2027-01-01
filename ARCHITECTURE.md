@@ -1,4 +1,4 @@
-# Darkelf Cocoa 8.0.2 architecture
+# Darkelf Cocoa 8.0.3 architecture
 
 AppKit manages windows and native menus. SwiftUI renders browser controls around WebKit. The 15 Swift files share one application target.
 

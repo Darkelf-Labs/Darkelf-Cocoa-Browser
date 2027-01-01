@@ -1,4 +1,4 @@
-# Privacy in Darkelf Cocoa 8.0.2
+# Privacy in Darkelf Cocoa 8.0.3
 
 ## Choose how to leave a session
 

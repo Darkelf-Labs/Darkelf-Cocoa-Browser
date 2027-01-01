@@ -4,6 +4,7 @@ import LocalAuthentication
 import Security
 import SwiftUI
 import WebKit
+import DarkelfPrivacyCore
 
 extension Browser {
     func webView(
@@ -49,7 +50,43 @@ extension Browser {
             return
         }
 
-        applyHostPolicy(action, tab: tab, url: url, host: host, finish: finish)
+        guard main, let core = privacyCore else {
+            applyHostPolicy(
+                action, tab: tab, url: url,
+                host: host, finish: finish
+            )
+            return
+        }
+
+        Task { @MainActor in
+            do {
+                let controller = webView.configuration.userContentController
+
+                _ = try await core.attach(
+                    to: controller,
+                    for: url
+                )
+
+                guard !self.locked,
+                      self.pages.contains(where: { $0 === tab })
+                else {
+                    core.detach(from: controller)
+                    finish(.cancel)
+                    return
+                }
+
+                self.objectWillChange.send()
+
+                self.applyHostPolicy(
+                    action, tab: tab, url: url,
+                    host: host, finish: finish
+                )
+
+            } catch {
+                self.banner = "Privacy protection unavailable. Navigation cancelled."
+                finish(.cancel)
+            }
+        }
     }
     private func applyHostPolicy(
         _ action: WKNavigationAction, tab: Page, url: URL, host: String,

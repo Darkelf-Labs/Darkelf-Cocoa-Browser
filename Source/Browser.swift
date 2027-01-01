@@ -4,10 +4,39 @@ import LocalAuthentication
 import Security
 import SwiftUI
 import WebKit
+import DarkelfPrivacyCore
 
 @MainActor
 final class Browser: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelegate,
     WKDownloadDelegate {
+
+    let privacyCoreVersion = "1.0.0-dev"
+
+    @Published var privacyBusy = false
+    @Published var privacySanitizedURLs = 0
+    @Published var privacyMessage = ""
+    @Published var privacyAutomatic =
+        UserDefaults.standard.bool(forKey: "dpcAutomaticUpdates")
+
+    var privacyInstalledRules: Int {
+        guard let page else { return 0 }
+        return privacyCore?.installedRules(
+            for: page.web.configuration.userContentController
+        ) ?? 0
+    }
+
+    var privacyActive: Bool {
+        privacyInstalledRules > 0
+    }
+
+    var privacyLabel: String {
+        if privacyBusy { return "Updating" }
+        if privacyCore == nil { return "Unavailable" }
+        return privacyActive ? "Active" : "Not active on this tab"
+    }
+
+    private(set) var privacyCore: DarkelfPrivacyController?
+
     @Published var pages = [Page]()
     @Published var active: UUID?
     @Published var address = ""
@@ -99,13 +128,62 @@ extension Browser {
                 status = "PQ compatibility check failed. Browsing paused."
                 return
             }
+
+            let privacyDirectory = try FileManager.default.url(
+                for: .applicationSupportDirectory,
+                in: .userDomainMask,
+                appropriateFor: nil,
+                create: true
+            ).appendingPathComponent(
+                "DarkelfPrivacyCore",
+                isDirectory: true
+            )
+
+            try FileManager.default.createDirectory(
+                at: privacyDirectory,
+                withIntermediateDirectories: true
+            )
+
+            let core = try DarkelfPrivacyController(
+                directory: privacyDirectory
+            )
+
+            let easyList = try Assets.text(
+                "PrivacyFilters/easylist.txt"
+            )
+
+            let easyPrivacy = try Assets.text(
+                "PrivacyFilters/easyprivacy.txt"
+            )
+
+            try core.initialize(
+                bundledFilters: easyList + "\n" + easyPrivacy
+            )
+
+            privacyCore = core
+
+            if privacyAutomatic {
+                Task { @MainActor in
+                    await core.startAutomaticUpdates()
+                }
+            }
+
+            let privacyStatus = core.status()
+
+            print("===== DARKELF PRIVACY CORE =====")
+            print("Ready: \(privacyStatus.ready)")
+            print("Network rules: \(privacyStatus.networkRules)")
+            print("Cosmetic rules: \(privacyStatus.cosmeticRules)")
+            print("Total rules: \(privacyStatus.totalRules)")
+            print("================================")
+
             report = "Initial Cocoa reference checks passed"
             compile("Rules") { [weak self] in
                 self?.compile("Sentry") { [weak self] in
                     guard let self else { return }
                     self.status = ""
                     self.newTab()
-                    if self.subscribed { self.restoreSubscription() }
+                    // Legacy subscription suspended during DPC migration.
                 }
             }
         } catch { status = error.localizedDescription }
@@ -151,7 +229,7 @@ extension Browser {
         preview.browser = self
         controller.add(preview, name: "darkelfLinkPreview")
         for rule in lists { controller.add(rule) }
-        if let extra { controller.add(extra) }
+        // Optional filtering is now handled by Privacy Core.
         func inject(_ source: String, _ time: WKUserScriptInjectionTime, _ main: Bool = false) {
             controller.addUserScript(
                 WKUserScript(source: source, injectionTime: time, forMainFrameOnly: main))
@@ -300,7 +378,12 @@ extension Browser {
         aboutVisible = false
         generation += 1
         respond(nil)
-        for tab in pages { tab.dispose() }
+        for tab in pages {
+            privacyCore?.detach(
+                from: tab.web.configuration.userContentController
+            )
+            tab.dispose()
+        }
         pages.removeAll()
         active = nil
         for task in Array(pending.values) { task.cancel { _ in } }
@@ -311,6 +394,7 @@ extension Browser {
         downloadHashes.removeAll()
         bookmarks.removeAll()
         monitor = Monitor()
+        privacySanitizedURLs = 0
         salt = CocoaIdentity.salt()
         address = ""
         preview = ""

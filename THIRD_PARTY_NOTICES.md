@@ -1,15 +1,45 @@
-# Darkelf Cocoa 8.0.2 dependencies and attribution
+# Darkelf Cocoa 8.0.3 dependencies and attribution
 
 Darkelf Cocoa uses the [LGPL-3.0-or-later license](LICENSE). Dependencies retain their own terms.
 
 | Edition | Component | Use |
 | --- | --- | --- |
-| 8.0.2 | [CryptoSwift 1.8.4](https://github.com/krzyzanowskim/CryptoSwift/tree/1.8.4) | SHA-3 for local identity calculations |
-| 8.0.2 | Apple AppKit and WebKit | System interface and rendering |
-| 8.0.2 | Apple SwiftUI | Browser interface |
+| 8.0.3 | [CryptoSwift 1.8.4](https://github.com/krzyzanowskim/CryptoSwift/tree/1.8.4) | SHA-3 for local identity calculations |
+| 8.0.3 | Apple AppKit and WebKit | System interface and rendering |
+| 8.0.3 | Apple SwiftUI | Browser interface |
 
 See the [Xcode project](Darkelf.xcodeproj/project.pbxproj) for the CryptoSwift dependency and the [upstream license](https://github.com/krzyzanowskim/CryptoSwift/blob/1.8.4/LICENSE) for its terms. Apple supplies the system frameworks with macOS.
 
 Optional [EasyList](https://easylist.to/) subscriptions have separate terms.
 
 This inventory identifies upstream projects. Before distributing a build, review the resolved versions and include required license texts and copyright notices for every bundled dependency and filter list.
+
+## EasyList and EasyPrivacy
+
+# Third-Party Filter Databases
+
+Darkelf Cocoa includes EasyList and EasyPrivacy,
+maintained by their respective contributors.
+
+Upstream project:
+https://easylist.to/
+
+Source repository:
+https://github.com/easylist/easylist
+
+Original filter downloads:
+https://easylist.to/easylist/easylist.txt
+https://easylist.to/easylist/easyprivacy.txt
+
+Redistribution license:
+Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+
+The original filter text files are distributed separately
+from the Darkelf Privacy Core implementation.
+
+Darkelf Privacy Core translates supported filter rules
+into native Apple WebKit content rules at runtime.
+
+Darkelf Labs does not claim ownership of the upstream
+filter databases.

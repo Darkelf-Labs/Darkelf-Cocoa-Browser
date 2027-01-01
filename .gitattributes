@@ -1,0 +1,3 @@
+CocoaData/PrivacyFilters/easylist.txt -whitespace -text
+CocoaData/PrivacyFilters/easyprivacy.txt -whitespace -text
+CocoaData/PrivacyFilters/Licenses/EasyList-Licence.html -whitespace -text

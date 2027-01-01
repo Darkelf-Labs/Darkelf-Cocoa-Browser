@@ -91,3 +91,104 @@ extension Browser {
     }
 
 }
+
+extension Browser {
+
+    func changePrivacySite(_ enabled: Bool) {
+        guard !privacyBusy,
+              let core = privacyCore,
+              let tab = page,
+              let host = tab.web.url?.host else { return }
+
+        privacyBusy = true
+
+        Task { @MainActor in
+            defer { privacyBusy = false }
+
+            do {
+                try await core.setSiteProtection(enabled, for: host)
+
+                privacyMessage = enabled
+                    ? "Site protection enabled in policy."
+                    : "Site protection disabled."
+
+                if pages.contains(where: { $0 === tab }) {
+                    tab.web.reload()
+                }
+            } catch {
+                privacyMessage = error.localizedDescription
+            }
+        }
+    }
+
+    func changePrivacyGlobal(_ enabled: Bool) {
+        guard !privacyBusy, let core = privacyCore else { return }
+
+        privacyBusy = true
+
+        Task { @MainActor in
+            defer { privacyBusy = false }
+
+            do {
+                try await core.setGlobalProtection(enabled)
+
+                privacyMessage = enabled
+                    ? "Global protection enabled."
+                    : "Global protection disabled."
+
+                for tab in pages {
+                    if tab.web.url?.scheme == "https" {
+                        tab.web.reload()
+                    }
+                }
+            } catch {
+                privacyMessage = error.localizedDescription
+            }
+        }
+    }
+
+    func changePrivacyAutomatic(_ enabled: Bool) {
+        guard let core = privacyCore else { return }
+
+        privacyAutomatic = enabled
+
+        UserDefaults.standard.set(
+            enabled,
+            forKey: "dpcAutomaticUpdates"
+        )
+
+        Task { @MainActor in
+            if enabled {
+                await core.startAutomaticUpdates()
+            } else {
+                await core.stopAutomaticUpdates()
+            }
+
+            privacyMessage = enabled
+                ? "Automatic updates enabled."
+                : "Automatic updates disabled."
+        }
+    }
+
+    func updatePrivacyDatabase() {
+        guard !privacyBusy, let core = privacyCore else { return }
+
+        privacyBusy = true
+        privacyMessage = "Updating filter databases…"
+
+        Task { @MainActor in
+            defer { privacyBusy = false }
+
+            do {
+                let snapshot = try await core.updateFilters()
+
+                privacyMessage =
+                    "Database updated: " + String(snapshot.version.prefix(8))
+
+            } catch {
+                privacyMessage =
+                    "Update failed: " + error.localizedDescription
+            }
+        }
+    }
+}
