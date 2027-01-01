@@ -18,6 +18,9 @@ extension Browser {
     }
     func close(_ tab: Page) {
         guard let index = pages.firstIndex(where: { $0 === tab }) else { return }
+        privacyCore?.detach(
+            from: tab.web.configuration.userContentController
+        )
         tab.dispose()
         pages.remove(at: index)
         if pages.isEmpty {
@@ -54,9 +57,44 @@ extension Browser {
         }
     }
     func load(_ url: URL) {
-        guard !locked, url.scheme == "https" else { return }
+        guard !locked,
+              url.scheme == "https",
+              let tab = page else { return }
+
         banner = ""
-        page?.web.load(URLRequest(url: url))
+
+        guard let core = privacyCore else {
+            tab.web.load(URLRequest(url: url))
+            return
+        }
+
+        let sessionGeneration = generation
+        let requestID = UUID()
+        tab.privacyNavigationID = requestID
+
+        Task { @MainActor [weak self, weak tab] in
+            guard let self, let tab else { return }
+
+            let cleaned: URL
+
+            do {
+                cleaned = try await core.sanitize(url)
+            } catch {
+                cleaned = url
+            }
+
+            guard !self.locked,
+                  self.generation == sessionGeneration,
+                  self.pages.contains(where: { $0 === tab }),
+                  tab.privacyNavigationID == requestID
+            else { return }
+
+            if cleaned != url {
+                self.privacySanitizedURLs += 1
+            }
+
+            tab.web.load(URLRequest(url: cleaned))
+        }
     }
     func show(_ next: Panel) { panel = panel == next ? nil : next }
     func toggleBookmark() {

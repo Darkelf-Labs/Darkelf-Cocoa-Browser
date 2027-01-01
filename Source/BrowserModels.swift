@@ -48,6 +48,7 @@ enum Panel: String, CaseIterable, Identifiable {
     let identity: CocoaIdentity
     var observations = [NSKeyValueObservation]()
     var firstParty = ""
+    var privacyNavigationID = UUID()
     var favicon: NSImage?
     var label: String { web.title ?? web.url?.host ?? "Home" }
     init(_ web: WKWebView, _ identity: CocoaIdentity) {

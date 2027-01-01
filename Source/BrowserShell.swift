@@ -219,6 +219,8 @@ extension Shell {
                     browser.syncAddress()
                     addressFocus = false
                 }
+            PrivacyCoreShield(browser: browser)
+
             Tool(
                 saved ? "bookmark.fill" : "bookmark",
                 saved ? "Remove bookmark" : "Bookmark this page"

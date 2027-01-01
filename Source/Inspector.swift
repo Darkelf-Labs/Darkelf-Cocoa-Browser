@@ -120,22 +120,13 @@ struct Inspector: View {
         Text("Applies to main-frame GET requests. Sign-in redirects may be affected.").font(
             .caption
         ).foregroundStyle(.secondary)
-        heading("Content filtering")
+        heading("Darkelf Privacy Core")
+        PrivacyCoreDetails(browser: browser)
+        heading("Built-in protection")
         metric("Built-in entries", "310 + 2 Sentry")
-        Text("Cocoa compatibility exceptions apply to DW, media sites and verification frames.")
+        Text("Built-in Cocoa security remains independent of Privacy Core.")
+            .font(.caption)
             .foregroundStyle(.secondary)
-        Toggle(
-            "EasyList • supported rules",
-            isOn: Binding(get: { browser.subscribed }, set: { browser.subscription($0) })
-        ).disabled(browser.updating)
-        Text(browser.filterStatus).font(.caption)
-        Text(
-            "Opting in contacts EasyList. Checks weekly at launch. Reload existing pages after updating."
-        ).font(.caption).foregroundStyle(.secondary)
-        if browser.subscribed {
-            action("Refresh now", "arrow.triangle.2.circlepath") { browser.subscription(true) }
-                .disabled(browser.updating)
-        }
         heading("Browser lock")
         Toggle(
             "Lock after 10 minutes or minimize",

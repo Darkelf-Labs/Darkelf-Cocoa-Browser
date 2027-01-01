@@ -1,4 +1,4 @@
-# Contributing to Darkelf Cocoa 8.0.2
+# Contributing to Darkelf Cocoa 8.0.3
 
 Start with the [build guide](BUILD.md). Include the commit and Xcode version when reporting build problems.
 

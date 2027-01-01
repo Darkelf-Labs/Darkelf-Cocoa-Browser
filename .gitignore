@@ -12,3 +12,10 @@ xcuserdata/
 *.key
 *.mobileprovision
 *-notarization.json
+
+# Darkelf Privacy Core generated artifacts
+Vendor/DarkelfPrivacyCore/.build/
+Vendor/DarkelfPrivacyCore/.swiftpm/
+Vendor/DarkelfPrivacyCore/Filters/
+Vendor/DarkelfPrivacyCore/Reports/
+Vendor/DarkelfPrivacyCore/Backups/
