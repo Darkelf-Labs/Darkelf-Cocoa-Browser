@@ -16,7 +16,7 @@ cd "$HOME/Downloads" && shasum -a 256 -c Darkelf-Cocoa-8.0.4-macOS-arm64.dmg.sha
 ```
 
 3. Quit Darkelf. Open the disk image and drag Darkelf into Applications. Replace your previous copy if prompted.
-4. Eject the volume. Launch Darkelf from Applications and check that **About** shows **8.0.4**.
+4. Eject the volume. Launch Darkelf from Applications and verify the version in Finder using Get Info. The 8.0.4 sidebar incorrectly displays 8.0.2. Build 6 corrects this label.
 
 Finder may use a generic icon for the downloaded file. The mounted volume and application have their own artwork. If verification fails, discard the download and retrieve both files again. If macOS blocks the app, stop and review the [security guide](SECURITY.md).
 

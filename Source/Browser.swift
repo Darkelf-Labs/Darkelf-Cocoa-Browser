@@ -74,7 +74,6 @@ final class Browser: NSObject, ObservableObject, WKNavigationDelegate, WKUIDeleg
     var profiles: Profiles!
     private var homeHTML = ""
     private var trackers = [String]()
-    private var payloads = [String: String]()
     private var salt = CocoaIdentity.salt()
     var extra: WKContentRuleList?
     var pending = [ObjectIdentifier: WKDownload]()
@@ -123,12 +122,6 @@ extension Browser {
             trackers = try JSONDecoder().decode(
                 [String].self, from: Data(contentsOf: Assets.path("Sentinel.json")))
             homeHTML = try Assets.text("Home.html")
-            for name in [
-                "Preview", "Canvas", "Screen", "Defense", "OneTap", "HSTS", "Referrer", "Connect",
-                "Cleanup", "Cosmetic"
-            ] {
-                payloads[name] = try Assets.text(name + ".js")
-            }
             let data = try Data(contentsOf: Assets.path("Vectors.json"))
             guard CocoaIdentity.vectors(data, extended: false) else {
                 status = "PQ compatibility check failed. Browsing paused."
@@ -240,25 +233,28 @@ extension Browser {
             controller.addUserScript(
                 WKUserScript(source: source, injectionTime: time, forMainFrameOnly: main))
         }
-        if youtubeProtection, let script = try? Assets.text("YouTube.js") {
-            inject(script, .atDocumentStart, true)
+        if youtubeProtection {
+            inject(WebScripts.YouTube, .atDocumentStart, true)
         }
-        if sponsorSkip, let script = try? Assets.text("SponsorBlock.js") {
+        if sponsorSkip {
             let world = WKContentWorld.world(name: "DarkelfSponsor")
             controller.addScriptMessageHandler(DarkelfSegments(browser: self),
                 contentWorld: world, name: "segments")
-            controller.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentEnd,
+            controller.addUserScript(WKUserScript(source: WebScripts.SponsorBlock, injectionTime: .atDocumentEnd,
                 forMainFrameOnly: true, in: world))
         }
-        inject(payloads["Preview"]!, .atDocumentEnd)
+        inject(WebScripts.Preview, .atDocumentEnd)
         // Desktop compatibility: derived material only, never native roots or session salts.
         inject("window.__darkelf_pq_seed_hex = \"\(identity.canvas)\";", .atDocumentStart)
-        for name in ["Canvas", "Screen", "Defense", "OneTap"] {
-            inject(payloads[name]!, .atDocumentStart, name == "OneTap")
-        }
-        for name in ["HSTS", "Referrer", "Connect", "Cleanup", "Cosmetic"] {
-            inject(payloads[name]!, .atDocumentEnd)
-        }
+        inject(WebScripts.Canvas, .atDocumentStart)
+        inject(WebScripts.Screen, .atDocumentStart)
+        inject(WebScripts.Defense, .atDocumentStart)
+        inject(WebScripts.OneTap, .atDocumentStart, true)
+        inject(WebScripts.HSTS, .atDocumentEnd)
+        inject(WebScripts.Referrer, .atDocumentEnd)
+        inject(WebScripts.Connect, .atDocumentEnd)
+        inject(WebScripts.Cleanup, .atDocumentEnd)
+        inject(WebScripts.Cosmetic, .atDocumentEnd)
         cfg.userContentController = controller
         return cfg
     }

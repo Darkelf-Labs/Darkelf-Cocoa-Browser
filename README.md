@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/release-8.0.4-237A57" alt="8.0.4"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/source-8.0.5-237A57" alt="Source 8.0.5"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-24292f?logo=apple" alt="macOS 14 or later">
   <img src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20AppKit-F05138?logo=swift&logoColor=white" alt="SwiftUI and AppKit">
   <img src="https://img.shields.io/badge/WebKit-Native-1861A3" alt="System WebKit">
@@ -31,7 +31,7 @@
 
 Press **⌘,** to open **Privacy**. Change **YouTube ad filtering** or **Skip sponsors with SponsorBlock**, then open the video in a **new tab**. SponsorBlock lookups share your IP address and a short video hash prefix with the service.
 
-[What’s new in 8.0.4](docs/RELEASE-8.0.4.md) · [YouTube guide](docs/YOUTUBE.md) · [Privacy details](PRIVACY.md#youtube-and-sponsorblock)
+[8.0.5 build notes](docs/RELEASE-8.0.5.md) · [YouTube guide](docs/YOUTUBE.md) · [Privacy details](PRIVACY.md#youtube-and-sponsorblock)
 
 ## Feature highlights
 

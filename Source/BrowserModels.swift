@@ -6,6 +6,10 @@ import SwiftUI
 import WebKit
 
 enum Assets {
+    static var appVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Unknown"
+    }
+
     static func path(_ name: String) -> URL {
         Bundle.main.resourceURL!.appendingPathComponent("CocoaData").appendingPathComponent(name)
     }

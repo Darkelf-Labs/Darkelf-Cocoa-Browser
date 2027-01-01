@@ -126,10 +126,7 @@ struct AboutCard: View {
             Image(nsImage: Assets.image("darkelf-mark.png")).renderingMode(.template).resizable()
                 .scaledToFit().foregroundStyle(browser.tint).frame(width: 100, height: 100)
             Text("Darkelf Cocoa").font(.largeTitle.bold()).foregroundStyle(browser.tint)
-            Text(
-                "Version "
-                    + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString")
-                        as? String ?? "8.0.2"))
+            Text("Version " + Assets.appVersion)
             Text("Private browsing for macOS").font(.headline)
             Text("Swift • AppKit • Apple WebKit").foregroundStyle(.secondary)
 
