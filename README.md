@@ -2,26 +2,46 @@
   <img src="CocoaData/darkelf.png" width="112" alt="Darkelf Cocoa logo">
 </p>
 
-<h1 align="center">Darkelf Cocoa</h1>
+<h1 align="center">Darkelf Cocoa 8.0.1</h1>
 
 <p align="center">
-  A native macOS browser with a separate browsing session for every tab.<br>
-  Built with SwiftUI, AppKit and Apple WebKit.
+  <strong>One browser window. Separate sign-ins in every tab.</strong><br>
+  Open the same site with two accounts, inspect tracker activity and clear your session in one place.
 </p>
 
 <p align="center">
-  <a href="https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases/latest"><img src="https://img.shields.io/github/v/release/Darkelf-Labs/Darkelf-Cocoa-Browser?label=Download" alt="Latest release"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/source-8.0.1-237A57" alt="Source version 8.0.1"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-24292f?logo=apple" alt="macOS 14 or later">
-  <a href="https://github.com/Darkelf-Labs/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-Cask-FBB040?logo=homebrew&logoColor=white" alt="Homebrew cask"></a>
+  <img src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20AppKit-F05138?logo=swift&logoColor=white" alt="SwiftUI and AppKit">
+  <img src="https://img.shields.io/badge/WebKit-Universal-1861A3" alt="WebKit on Apple Silicon and Intel">
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#how-tabs-work">How tabs work</a> · <a href="#shortcuts">Shortcuts</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://darkelfbrowser.com">Website</a>
+  <a href="#install">Install</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#build-from-source">Build 8.0.1</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://darkelfbrowser.com">Website</a>
 </p>
+
+## Feature highlights
+
+| Feature | What you can do |
+| --- | --- |
+| **Isolated tabs** | Sign in to work and personal accounts side by side. Each tab has its own temporary WebKit store for cookies and site data. |
+| **MiniAI Sentinel** | Press **⌥⌘I** to see tracker matches, blocked requests, fingerprinting hints and bursts of login activity. |
+| **Content filtering** | Use built-in rules, enable supported EasyList rules and refresh the subscription from the browser. |
+| **Navigation controls** | Open a new tab when the host changes or turn off JavaScript for pages. |
+| **Browser Lock** | Lock the window immediately, after ten minutes or when minimized. Return with macOS authentication and keep your tabs open. |
+| **Session wipe** | Close tabs, cancel transfers and clear session bookmarks and counters in one action. |
+| **Snapshots and downloads** | Save the visible page as a PNG and review download checksums during the session. |
+| **Native Mac interface** | Search with the inline Find bar, identify tabs by favicon and customize accent colors across tabs, icons and menus. Open About in a glass panel inside the window. |
+
+### What changed in 8.0.1
+
+The browser menu now links to the Darkelf Labs Homebrew tap. This update also simplifies keyboard and context menu handling, reorganizes the Swift code into 15 files and addresses SwiftLint findings. [Full changelog](CHANGELOG.md)
 
 ## Install
 
-Darkelf Cocoa runs on **macOS Sonoma 14 or later**. The same universal app works on Apple Silicon and Intel Macs. Choose one installation method.
+**8.0.1 is the source version on `main`.** [Build it with Xcode](#build-from-source) to try these changes. For a packaged build, choose Homebrew or the latest DMG.
+
+Darkelf Cocoa runs on **macOS Sonoma 14 or later**. The same universal app works on Apple Silicon and Intel Macs.
 
 ### Homebrew
 
@@ -63,17 +83,13 @@ To uninstall the app, run `brew uninstall --cask darkelf-labs/tap/darkelf-cocoa`
 2. [Verify the checksum](INSTALL.md), then open the disk image.
 3. Drag **Darkelf** into **Applications**, eject the volume and launch the installed app.
 
-## How tabs work
+## What stays on your Mac
 
-Sign in to a site in one tab, then press **⌘T** and visit the same site in the new tab. The new tab starts with its own temporary WebKit data store, so it won’t inherit the first tab’s sign-in cookies. You can use two accounts side by side without switching profiles.
+**Locking** keeps your session open. **End session and start fresh** clears the browsing session. Downloads and snapshots you saved to disk remain, as do persistent preferences.
 
-| When you want to… | What to do |
-| --- | --- |
-| Keep a page handy for this session | Press **⌘D** to bookmark it. **⇧⌘B** shows the bookmarks bar. |
-| Step away and keep your tabs open | Enable **Browser Lock** and choose **Lock now**. Use macOS authentication to return. |
-| Clear the current session | Choose **End session and start fresh** in the wipe panel. This closes tabs, clears session bookmarks and cancels transfers. |
+Separate tabs keep cookies apart. Sites can still see your network address and recognize accounts you sign in to. Sentinel’s activity counts are signals for review. They cannot establish whether a site is safe.
 
-**Saved downloads, snapshots and persistent preferences survive a session wipe.** Websites can still see your network address and recognize accounts you sign in to. See [Privacy](PRIVACY.md) for data handling and [Security](SECURITY.md) for limitations and reporting.
+[Privacy and data handling](PRIVACY.md) · [Security and reporting](SECURITY.md)
 
 ## Shortcuts
 
@@ -88,11 +104,11 @@ Sign in to a site in one tab, then press **⌘T** and visit the same site in the
 | Open MiniAI Sentinel | ⌥⌘I |
 | Toggle full screen | ⌃⌘F |
 
+Press **⌘D** to bookmark the current page for this session and **⇧⌘B** to toggle the bookmarks bar.
+
 To change the accent color, open the three-line menu beside the address bar and choose **Appearance**. The active tab, browser icons and menu highlights follow your selection. When a site has no usable favicon, its tab shows the Darkelf shield.
 
 ## Build from source
-
-The `main` branch contains **8.0.1**. For a packaged build, use the [published releases](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/releases).
 
 With full Xcode selected, run these commands on your Mac. The first build downloads CryptoSwift.
 
