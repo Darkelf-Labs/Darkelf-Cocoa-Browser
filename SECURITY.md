@@ -50,7 +50,7 @@ Release validation covers:
 - Apple notarization.
 - SHA-256 release checksums.
 
-Review the [Swift CodeQL runs](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/actions/workflows/cocoa-codeql.yml) for the release commit.
+Review the [Semgrep Swift Security runs](https://github.com/Darkelf-Labs/Darkelf-Cocoa-Browser/actions/workflows/cocoa-semgrep.yml) for the release commit.
 
-Public code-scanning alerts must be evaluated independently.
+Public security findings must be evaluated independently.
 The release checksum file is SHA256SUMS.txt.

@@ -11,7 +11,7 @@ swiftlint lint --strict --no-cache Source
 bash Checks/verify-release.sh
 ```
 
-Include the results and any visible behavior changes in the pull request. Check the Swift CodeQL results for the same commit.
+Include the results and any visible behavior changes in the pull request. Check the Semgrep Swift Security results for the same commit.
 
 ## Test a browser change
 

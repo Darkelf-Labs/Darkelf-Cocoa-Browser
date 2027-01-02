@@ -69,8 +69,8 @@ The asset manifest covers 27 verified resources.
 
 The published DMG targets Apple Silicon. Local source checks are separate from validation of the ARM64 distribution.
 
-Review the macOS and Swift CodeQL runs for the exact release commit.
-Public code-scanning results must be evaluated separately.
+Review the macOS and Semgrep Swift Security runs for the exact release commit.
+Public Semgrep security reports must be evaluated separately.
 
 
 ## Installer artwork
