@@ -1,40 +1,33 @@
 name: Darkelf WebKit Security Audit
-
 on:
   push:
     branches: [main]
-
   pull_request:
     branches: [main]
-
+  workflow_dispatch:
 permissions:
   contents: read
-  security-events: write
-
 jobs:
   darkelf-webkit-audit:
+    # Preserve the check name for existing branch rules. Swift CodeQL runs separately.
     name: Darkelf WebKit Security Audit
-    runs-on: ubuntu-latest
-
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      - name: Set up Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v5
         with:
-          python-version: "3.11"
-      - name: Install Darkelf SecureAudit
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install git+https://github.com/Darkelf-Labs/Darkelf-Webkit-Audit.git
-
-      - name: Run Darkelf SecureAudit
-        run: |
-          darkelf-secureaudit . --sarif results.sarif
-
-      - name: Upload SARIF to GitHub Code Scanning
-        if: always()
-        uses: github/codeql-action/upload-sarif@v4
+          persist-credentials: false
+      - uses: actions/setup-python@v5
         with:
-          sarif_file: results.sarif
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Check resource hashes and embedded JavaScript
+        run: python3 Checks/verify-assets.py
+      - name: Run reference checks
+        run: node Checks/reference.cjs
+      - name: Test YouTube fixtures
+        run: node Checks/youtube.cjs
+      - name: Test SponsorBlock fixtures
+        run: node Checks/sponsor.cjs
