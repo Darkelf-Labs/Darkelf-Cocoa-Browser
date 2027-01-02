@@ -1,0 +1,122 @@
+name: CocoaData Security
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'CocoaData/**'
+      - 'Generated/WebScripts.swift'
+      - 'Checks/**'
+      - 'Darkelf.icns'
+      - '.github/workflows/cocoa-data.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'CocoaData/**'
+      - 'Generated/WebScripts.swift'
+      - 'Checks/**'
+      - 'Darkelf.icns'
+      - '.github/workflows/cocoa-data.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  resources:
+    name: Validate CocoaData and browser fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify resource checksums and embedded scripts
+        run: python3 Checks/verify-assets.py
+      - name: Check JavaScript syntax
+        run: |
+          set -euo pipefail
+          find CocoaData -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
+            node --check "$file" || exit 1
+          done
+      - name: Check inventory, JSON, filter headers and artwork
+        run: |
+          python3 - <<'PY'
+          import json, re, xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = Path('CocoaData')
+          verifier = Path('Checks/verify-assets.py').read_text()
+          manifest = re.search(r'Checks/assets-[0-9]+\.json', verifier)
+          if not manifest:
+              raise SystemExit('Cannot identify the resource manifest used by verify-assets.py')
+          expected = set(json.loads(Path(manifest.group()).read_text()))
+          actual = {'Darkelf.icns'}
+          for path in root.rglob('*'):
+              if path.is_symlink():
+                  raise SystemExit(f'Unexpected link: {path}')
+              if path.is_file():
+                  actual.add(path.as_posix())
+          if actual != expected:
+              raise SystemExit(f'Inventory mismatch: {sorted(actual ^ expected)}')
+          def invalid(value):
+              raise ValueError(f'Invalid JSON constant: {value}')
+          for path in sorted(root.rglob('*.json')):
+              obj = json.loads(path.read_text(encoding='utf-8'), parse_constant=invalid)
+              if not obj or not isinstance(obj, (list, dict)):
+                  raise SystemExit(f'Empty or invalid JSON structure: {path}')
+              if path.name in ('Rules.json', 'Sentry.json'):
+                  for rule in obj:
+                      if not rule['trigger']['url-filter'] or not rule['action']['type']:
+                          raise SystemExit(f'Incomplete rule in {path}')
+              print('Checked', path)
+          for name in ('EasyList', 'EasyPrivacy'):
+              path = root / 'PrivacyFilters' / (name.lower() + '.txt')
+              lines = path.read_text(encoding='utf-8-sig').splitlines()
+              if not lines or not lines[0].startswith('[Adblock Plus ') or f'! Title: {name}' not in lines[:20]:
+                  raise SystemExit(f'Invalid list header: {path}')
+              if not any(s.strip() and not s.startswith(('!', '[')) for s in lines):
+                  raise SystemExit(f'No filter rules in {path}')
+          for name in ('darkelf.png','darkelf-mark.png'):
+              if not (root/name).read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a')):
+                  raise SystemExit(f'Bad PNG header: {name}')
+          if not Path('Darkelf.icns').read_bytes().startswith(b'icns'):
+              raise SystemExit('Bad app icon header')
+          if ET.parse(root/'menu.svg').getroot().tag != '{http://www.w3.org/2000/svg}svg':
+              raise SystemExit('Invalid menu SVG')
+          print('Resource inventory, JSON, filter headers and artwork passed')
+          PY
+      - name: Reference, YouTube and SponsorBlock tests
+        run: |
+          set -euo pipefail
+          node Checks/reference.cjs
+          node Checks/youtube.cjs
+          node Checks/sponsor.cjs
+
+  javascript:
+    name: CodeQL for CocoaData JavaScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          queries: security-extended
+          config: |
+            paths:
+              - CocoaData
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:javascript-typescript/scope:cocoadata
