@@ -1,0 +1,56 @@
+name: Cocoa Semgrep Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  swift-security:
+    name: Semgrep Swift Security
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install Semgrep
+        run: brew install semgrep
+
+      - name: Verify native architecture
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          semgrep --version
+          find "$(brew --prefix semgrep)" \
+            -name semgrep-core -type f \
+            -exec file {} \;
+
+      - name: Scan Swift source
+        run: |
+          semgrep scan \
+            --config p/swift \
+            --metrics=off \
+            --strict \
+            --error \
+            --max-target-bytes 0 \
+            --json \
+            --output semgrep-swift.json \
+            Source
+
+      - name: Upload security report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-swift-report
+          path: semgrep-swift.json
+          retention-days: 7
