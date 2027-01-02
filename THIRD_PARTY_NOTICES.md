@@ -1,12 +1,12 @@
-# Darkelf Cocoa 8.0.6 dependencies and attribution
+# Darkelf Cocoa 8.0.7 dependencies and attribution
 
 Darkelf Cocoa uses the [LGPL-3.0-or-later license](LICENSE). Dependencies retain their own terms.
 
 | Edition | Component | Use |
 | --- | --- | --- |
-| 8.0.6 | [CryptoSwift 1.8.4](https://github.com/krzyzanowskim/CryptoSwift/tree/1.8.4) | SHA-3 for local identity calculations |
-| 8.0.6 | Apple AppKit and WebKit | System interface and rendering |
-| 8.0.6 | Apple SwiftUI | Browser interface |
+| 8.0.7 | [CryptoSwift 1.8.4](https://github.com/krzyzanowskim/CryptoSwift/tree/1.8.4) | SHA-3 for local identity calculations |
+| 8.0.7 | Apple AppKit and WebKit | System interface and rendering |
+| 8.0.7 | Apple SwiftUI | Browser interface |
 
 See the [Xcode project](Darkelf.xcodeproj/project.pbxproj) for the CryptoSwift dependency and the [upstream license](https://github.com/krzyzanowskim/CryptoSwift/blob/1.8.4/LICENSE) for its terms. Apple supplies the system frameworks with macOS.
 
@@ -48,7 +48,7 @@ The browser implements a limited subset of [uBlock Origin scriptlet syntax](http
 
 Optional sponsor timestamps come from [SponsorBlock](https://sponsor.ajay.app/) and its community contributors. The app queries the service when enabled. The installer contains no copy of the community database. See [privacy details](PRIVACY.md#youtube-and-sponsorblock).
 
-## 8.0.6 resource verification
+## 8.0.7 resource verification
 
 The release verifies bundled resources, filters and notices.
 

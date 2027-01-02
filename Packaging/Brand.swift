@@ -21,7 +21,7 @@ if args[1] == "icon" {
         s.draw(at: NSPoint(x: (660-s.size(withAttributes:attrs).width)/2, y:y), withAttributes:attrs)
     }
     icon.draw(in: NSMakeRect(302,364,56,56))
-    label("Darkelf Cocoa 8.0.6", 326, 24, .white)
+    label("Darkelf Cocoa 8.0.7", 326, 24, .white)
     label("→", 183, 54, green)
     label("Drag Darkelf to Applications", 66, 17, .white)
     label("macOS  •  Apple Silicon", 38, 13, green)

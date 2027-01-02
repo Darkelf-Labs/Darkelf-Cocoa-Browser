@@ -8,8 +8,8 @@ app=.build/Build/Products/Release/Darkelf.app
 bin="$app/Contents/MacOS/Darkelf"
 archs=$(lipo -archs "$bin")
 test "$archs" = arm64
-test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.6
-test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = 8.0.6
+test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.7
+test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = 8.0.7
 python3 Checks/verify-assets.py "$app"
 grep -Fq 'cfg.preferences.isElementFullscreenEnabled = true' Source/Browser.swift
 codesign --force --sign - "$app"

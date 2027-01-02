@@ -220,6 +220,7 @@ extension Browser {
         """
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        finishStartup(webView, "Home finished")
         if webView === page?.web {
             syncAddress()
             objectWillChange.send()
@@ -256,6 +257,7 @@ extension Browser {
         _ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
         withError error: Error
     ) {
+        finishStartup(webView, "Navigation stopped")
         if webView === page?.web && (error as NSError).code != NSURLErrorCancelled {
             syncAddress()
             banner = error.localizedDescription
@@ -265,6 +267,7 @@ extension Browser {
         self.webView(webView, didFailProvisionalNavigation: navigation, withError: error)
     }
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        finishStartup(webView, "WebKit stopped")
         if webView === page?.web { banner = "WebKit stopped. Reload to resume." }
     }
 

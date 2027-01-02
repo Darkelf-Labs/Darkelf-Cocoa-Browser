@@ -1,5 +1,10 @@
 # Darkelf Cocoa changes
 
+## [8.0.7](docs/RELEASE-8.0.7.md)
+
+- Open the browser window when the first homepage finishes loading. Remove the temporary shield screen on unlocked startup.
+- Request both WebKit rule lists concurrently and wait for both before opening the first tab.
+
 ## [8.0.6](docs/RELEASE-8.0.6.md)
 
 - This release supports Apple Silicon Macs only (arm64, macOS 14 or later).

@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib,json,sys,re
 base=Path(__file__).resolve().parents[1]
-assets=json.loads((base/'Checks/assets-806.json').read_text())
+assets=json.loads((base/'Checks/assets-807.json').read_text())
 roots=[base]+[Path(arg)/'Contents/Resources' for arg in sys.argv[1:]]
 for root in roots:
     for name,digest in assets.items():

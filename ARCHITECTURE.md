@@ -1,4 +1,4 @@
-# Darkelf Cocoa 8.0.6 architecture
+# Darkelf Cocoa 8.0.7 architecture
 
 AppKit manages windows and native menus. SwiftUI renders browser controls around WebKit. The 15 application Swift files and generated WebScripts.swift share one application target.
 
@@ -51,7 +51,7 @@ The [Privacy Core library](docs/DARKELF_PRIVACY_CORE.md) compiles rule lists. Th
 | Generated/WebScripts.swift | Compiled JavaScript resources |
 | Checks/embed-scripts.py | JavaScript embedding utility |
 | Checks/verify-assets.py | Resource integrity verification |
-| Checks/assets-806.json | Release resource manifest |
+| Checks/assets-807.json | Release resource manifest |
 
 Cocoa embeds 12 reviewed JavaScript resources in Swift.
 The original JavaScript files remain available for inspection.
