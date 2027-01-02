@@ -82,6 +82,34 @@ final class Browser: NSObject, ObservableObject, WKNavigationDelegate, WKUIDeleg
     private var watchers = [Any]()
     private var idleTimer: Timer?
     private var started = false
+    private let launchTime = ProcessInfo.processInfo.systemUptime
+    private var pendingHome: UUID?
+    private var presentedStartup = false
+
+    func presentStartupWindow() {
+        guard !presentedStartup, let window else { return }
+        presentedStartup = true
+        DispatchQueue.main.async {
+            window.contentView?.layoutSubtreeIfNeeded()
+            window.displayIfNeeded()
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+        }
+    }
+    private var firstTab = true
+
+    private func startupTime(_ phase: String) {
+        let elapsed = ProcessInfo.processInfo.systemUptime - launchTime
+        print("[Startup] " + phase + " " + String(Int(elapsed * 1000)) + " ms")
+    }
+
+    func finishStartup(_ web: WKWebView, _ phase: String) {
+        guard let id = pendingHome, pages.contains(where: { $0.id == id && $0.web === web })
+        else { return }
+        pendingHome = nil
+        startupTime(phase)
+        presentStartupWindow()
+    }
     private(set) var generation = 0
     weak var window: NSWindow?
     weak var addressMarker: NSView?
@@ -104,6 +132,8 @@ extension Browser {
     func start() {
         guard !started else { return }
         started = true
+        var waitingForRules = false
+        defer { if locked || !waitingForRules { presentStartupWindow() } }
         URLCache.shared = URLCache(memoryCapacity: 16_777_216, diskCapacity: 0, diskPath: nil)
         let watcher = NSEvent.addLocalMonitorForEvents(matching: [
             .keyDown, .leftMouseDown, .rightMouseDown, .scrollWheel, .mouseMoved
@@ -177,14 +207,17 @@ extension Browser {
             print("================================")
 
             report = "Initial Cocoa reference checks passed"
-            compile("Rules") { [weak self] in
-                self?.compile("Sentry") { [weak self] in
-                    guard let self else { return }
-                    self.status = ""
-                    self.newTab()
-                    // Legacy subscription suspended during DPC migration.
-                }
+            startupTime("Privacy initialized")
+            let completed: () -> Void = { [weak self] in
+                guard let self, self.lists.count == 2 else { return }
+                self.startupTime("Both rules ready")
+                self.status = ""
+                self.newTab()
             }
+            waitingForRules = true
+            status = "Preparing privacy filters…"
+            compile("Rules", then: completed)
+            compile("Sentry", then: completed)
         } catch { status = error.localizedDescription }
     }
     func testVectors() {
@@ -200,7 +233,6 @@ extension Browser {
         }
     }
     private func compile(_ name: String, then: @escaping () -> Void) {
-        status = "Preparing " + name + "…"
         do {
             let json = try Assets.text(name + ".json")
             WKContentRuleListStore.default().compileContentRuleList(
@@ -208,13 +240,17 @@ extension Browser {
             ) { [weak self] list, error in
                 guard let self else { return }
                 guard let list else {
+                    self.presentStartupWindow()
                     self.status = error?.localizedDescription ?? "Unable to compile " + name
                     return
                 }
                 self.lists.append(list)
                 then()
             }
-        } catch { status = error.localizedDescription }
+        } catch {
+            status = error.localizedDescription
+            presentStartupWindow()
+        }
     }
     private func configuration(_ identity: CocoaIdentity) -> WKWebViewConfiguration {
         let cfg = WKWebViewConfiguration()
@@ -266,6 +302,7 @@ extension Browser {
             frame: .zero,
             configuration: configuration(identity)
         )
+        view.underPageBackgroundColor = .black
         view.browser = self
         let tab = Page(view, identity)
         view.navigationDelegate = self
@@ -287,6 +324,10 @@ extension Browser {
                 }
             }
         ]
+        if firstTab {
+            firstTab = false
+            if url == nil { pendingHome = tab.id }
+        }
         pages.append(tab)
         select(tab)
         if let url { load(url) } else { home() }
@@ -329,7 +370,11 @@ extension Browser {
             with:
                 "body{background:\(css)}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>"
         )
-        tab.web.loadHTMLString(text, baseURL: nil)
+        if tab.id == pendingHome { startupTime("Home requested") }
+        if tab.web.loadHTMLString(text, baseURL: nil) == nil {
+            finishStartup(tab.web, "Home request failed")
+            banner = "Could not open the homepage. Reload to retry."
+        }
     }
     func theme(_ color: Int?, _ style: Int?) {
         if let color { accent = color }

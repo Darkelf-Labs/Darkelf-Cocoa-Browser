@@ -91,9 +91,12 @@ final class DarkelfApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         browser.styleWindow(window)
         window.contentView = NSHostingView(rootView: BrowserRoot(browser: browser))
         window.center()
+        window.isOpaque = true
         browser.start()
-        window.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
+        // A failed resource load or a slow WebKit process must never strand a hidden window.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+            self?.browser.presentStartupWindow()
+        }
     }
     func applicationDidResignActive(_ notification: Notification) { browser.dismissPopup() }
     func windowDidMiniaturize(_ notification: Notification) { browser.lock() }

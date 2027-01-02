@@ -1,8 +1,8 @@
-# Build and verify Darkelf Cocoa 8.0.6
+# Build and verify Darkelf Cocoa 8.0.7
 
 Select full Xcode on an Apple Silicon Mac running macOS 14 or later and allow network access for the first CryptoSwift 1.8.4 fetch.
 
-Use the checkout containing the 8.0.6 implementation and run commands from its root. Check for the two scripts before building. Install Node.js for the fixture checks.
+Use the checkout containing the 8.0.7 implementation and run commands from its root. Check for the two scripts before building. Install Node.js for the fixture checks.
 
 ```bash
 test -s CocoaData/YouTube.js && test -s CocoaData/SponsorBlock.js
@@ -33,8 +33,8 @@ bin="$app/Contents/MacOS/Darkelf"
 archs="$(lipo -archs "$bin")"
 echo "$archs"
 test "$archs" = arm64
-test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.6
-test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = 8.0.6
+test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 8.0.7
+test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = 8.0.7
 for asset in CocoaData/YouTube.js CocoaData/SponsorBlock.js Darkelf.icns CocoaData/darkelf.png CocoaData/darkelf-mark.png CocoaData/menu.svg; do
   test -s "$app/Contents/Resources/$asset"
 done
@@ -47,11 +47,11 @@ Run `.build/Build/Products/Release/Darkelf.app/Contents/MacOS/Darkelf --verify-p
 
 - Match the source revision, About panel and bundle version. Review release entitlements and exclude debug access.
 - Sign the distribution app with Developer ID and hardened runtime. Verify its signature and entitlements before packaging.
-- Use the volume name `Darkelf Cocoa 8.0.6`. Include Darkelf.app, an Applications shortcut and the custom volume icon. Check the local DMG icon separately. Sign, notarize and staple the final DMG. Validate the ticket with `xcrun stapler validate` followed by the image path.
+- Use the volume name `Darkelf Cocoa 8.0.7`. Include Darkelf.app, an Applications shortcut and the custom volume icon. Check the local DMG icon separately. Sign, notarize and staple the final DMG. Validate the ticket with `xcrun stapler validate` followed by the image path.
 - Generate the SHA-256 sidecar after stapling. Download a fresh copy, compare the digest, mount it and test installation on Apple Silicon. Verify the volume logo, installed app icon and in-app artwork.
 - Publish matching source, dependency notices, DMG and checksum together. Keep signing credentials and submission logs private.
 
-## 8.0.6 resource verification
+## 8.0.7 resource verification
 
 Run from the repository root:
 

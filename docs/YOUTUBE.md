@@ -1,4 +1,4 @@
-# YouTube in Darkelf Cocoa 8.0.6
+# YouTube in Darkelf Cocoa 8.0.7
 
 **Ad blocking is on by default.** Open YouTube in a normal tab and play a video. Use the player’s fullscreen button to expand it and **Esc** to return. Captions and video quality stay in YouTube’s controls.
 
@@ -34,9 +34,9 @@ In a test covering three reboots and three videos with ad blocking enabled, the 
 4. With SponsorBlock off, check for zero calls to its service. Opt in and play a video with a known sponsor segment. Rewind after the skip. Switch videos during a lookup and verify that the earlier response cannot move the new video.
 5. Report the build, macOS version, switch settings, tab state and observed result. Remove private links, cookies and account information.
 
-## 8.0.6 verification
+## 8.0.7 verification
 
-Darkelf Cocoa 8.0.6 embeds reviewed YouTube and SponsorBlock
+Darkelf Cocoa 8.0.7 embeds reviewed YouTube and SponsorBlock
 JavaScript resources in compiled Swift.
 
 The release passed offline YouTube and SponsorBlock fixtures.

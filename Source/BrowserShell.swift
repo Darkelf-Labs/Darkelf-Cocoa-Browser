@@ -15,11 +15,7 @@ struct Shell: View {
             if browser.locked {
                 lockedView
             } else if !browser.ready {
-                VStack(spacing: 16) {
-                    logo
-                    Text("Darkelf Cocoa").font(.title.bold())
-                    Text(browser.status).textSelection(.enabled).foregroundStyle(.secondary)
-                }.padding(40)
+                Text(browser.status).textSelection(.enabled).padding(40)
             } else {
                 VStack(spacing: 0) {
                     toolbar
