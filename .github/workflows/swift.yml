@@ -8,7 +8,7 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v5
-      - name: Build universal app and run reference checks
+      - name: Build Apple Silicon app and run reference checks
         run: bash Checks/verify-release.sh
 
   # Cocoa M1 private bridge v1
@@ -43,7 +43,7 @@ jobs:
             if [[ "$count" == 1 ]]; then
               job=$(jq '.jobs[] | select(.runner_name=="Darkelf-macOS-ARM64" and (.labels | index("darkelf-macos")))' <<< "$jobs")
               if [[ $(jq -r .status <<< "$job") == completed ]]; then
-                jq -e '.conclusion=="success" and any(.steps[]; .name=="SwiftLint on Apple Silicon" and .conclusion=="success") and any(.steps[]; (.name|startswith("Universal build")) and .conclusion=="success")' <<< "$job" >/dev/null || { echo "Private build failed or required steps missing"; exit 1; }
+                jq -e '.conclusion=="success" and any(.steps[]; .name=="SwiftLint on Apple Silicon" and .conclusion=="success") and any(.steps[]; (.name|test("^(Universal build|ARM64 build|Apple Silicon build)")) and .conclusion=="success")' <<< "$job" >/dev/null || { echo "Private build failed or required steps missing"; exit 1; }
                 echo "Verified private ARM64 build and SwiftLint for $GITHUB_SHA"
                 exit 0
               fi

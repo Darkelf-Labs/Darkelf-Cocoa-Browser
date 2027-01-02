@@ -31,13 +31,15 @@ preserve website compatibility.
 Cosmetic filtering is not equivalent to network-level
 tracker blocking.
 
-## Reading the Privacy panel in 8.0.5
+## Reading the Privacy panel in 8.0.6
+
+Open the toolbar shield on a website to see its protection status and installed rule count. Choose **Privacy & Security** for database details and global controls.
 
 **Active** indicates that the current tab has installed Privacy Core rules. A zero network rule count is expected in the default configuration. The 153 exception entries explain why the prepared total is higher than the cosmetic rule count. None of these numbers measures ads removed.
 
 ## YouTube ad blocking
 
-Darkelf Cocoa 8.0.5 enables [YouTube ad blocking](YOUTUBE.md) by default. The browser filters player data on your Mac and hides promotional cards even when the general network rule count is zero. The player scripts ship with the app and are independent of EasyList and EasyPrivacy updates.
+Darkelf Cocoa 8.0.6 enables [YouTube ad blocking](YOUTUBE.md) by default. The browser filters player data on your Mac and hides promotional cards even when the general network rule count is zero. The player scripts ship with the app and are independent of EasyList and EasyPrivacy updates.
 
 Optional SponsorBlock uses community timestamps to skip sponsor reads. [Privacy settings](../PRIVACY.md#youtube-and-sponsorblock) explain what the service receives.
 
@@ -76,9 +78,9 @@ https://easylist.to/
 Applicable redistribution licenses and attribution
 notices must accompany distributed filter databases.
 
-## Integration with Darkelf Cocoa 8.0.5
+## Integration with Darkelf Cocoa 8.0.6
 
-Build 6 adds embedded JavaScript resources and asset
+Cocoa uses embedded JavaScript resources and asset
 integrity verification to the browser application.
 
 Darkelf Privacy Core remains a separate native Swift library.

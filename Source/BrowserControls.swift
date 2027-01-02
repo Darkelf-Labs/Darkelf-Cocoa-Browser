@@ -186,34 +186,49 @@ struct PrivacyCoreShield: View {
         .help("Darkelf Privacy Core: " + browser.privacyLabel)
         .accessibilityLabel("Darkelf Privacy Core")
         .popover(isPresented: $visible, arrowEdge: .bottom) {
-            VStack(alignment: .leading, spacing: 14) {
-
-                Label(
-                    "Darkelf Privacy Core",
-                    systemImage: "shield.checkered"
-                )
-                .font(.title3.bold())
-                .foregroundStyle(browser.tint)
-
-                Text("Native WebKit protection")
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Darkelf Privacy Core", systemImage: "shield.checkered")
+                    .font(.headline)
+                    .foregroundStyle(browser.tint)
+                if let host = browser.page?.web.url?.host, !host.isEmpty {
+                    Text(host)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .help(host)
+                    Text(browser.privacyLabel)
+                        .foregroundStyle(browser.privacyActive ? Color.green : Color.secondary)
+                    HStack {
+                        Text("Installed rules")
+                        Spacer()
+                        Text(browser.privacyInstalledRules.formatted()).monospacedDigit()
+                    }
                     .font(.caption)
-                    .foregroundStyle(.secondary)
-
+                    Button(browser.privacyActive ? "Disable for this site" : "Enable for this site") {
+                        browser.changePrivacySite(!browser.privacyActive)
+                    }
+                    .disabled(browser.privacyBusy || browser.privacyCore == nil)
+                } else {
+                    Text("No website open")
+                        .foregroundStyle(.secondary)
+                }
+                if browser.privacyBusy {
+                    ProgressView().controlSize(.small)
+                }
+                if !browser.privacyMessage.isEmpty {
+                    Text(browser.privacyMessage)
+                        .font(.caption)
+                        .lineLimit(2)
+                        .help(browser.privacyMessage)
+                }
                 Divider()
-
-                PrivacyCoreDetails(browser: browser)
-
-                Divider()
-
-                Button("Privacy & Security Settings") {
+                Button("Privacy & Security…") {
                     visible = false
                     browser.panel = .privacy
                 }
-                .buttonStyle(.bordered)
-
             }
-            .padding(18)
-            .frame(width: 320)
+            .controlSize(.small)
+            .padding(12)
+            .frame(width: 196, alignment: .leading)
             .background(Color.black.opacity(0.88))
             .preferredColorScheme(.dark)
         }

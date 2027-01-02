@@ -1,5 +1,12 @@
 # Darkelf Cocoa changes
 
+## [8.0.6](docs/RELEASE-8.0.6.md)
+
+- This release supports Apple Silicon Macs only (arm64, macOS 14 or later).
+- The toolbar shield opens a smaller Privacy Core panel. Check protection for the current website and open Privacy & Security for detailed controls.
+- Both About views show 8.0.6 from the application bundle.
+- The Apple Silicon installer includes a branded background and a custom mounted volume icon.
+
 ## 8.0.5 · Build 6
 
 - Both About views display the version from the installed application bundle.

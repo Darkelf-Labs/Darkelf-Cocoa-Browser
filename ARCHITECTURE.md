@@ -1,4 +1,4 @@
-# Darkelf Cocoa 8.0.5 architecture
+# Darkelf Cocoa 8.0.6 architecture
 
 AppKit manages windows and native menus. SwiftUI renders browser controls around WebKit. The 15 application Swift files and generated WebScripts.swift share one application target.
 
@@ -35,7 +35,7 @@ MiniAI and intrusion indicators use adapted heuristics. Filter subscriptions sup
 
 Browser.swift enables WebKit element fullscreen on each new web view. BrowserMenus.swift hides the window title. The native window fullscreen shortcut remains independent of player controls.
 
-## YouTube playback in build 6
+## YouTube playback
 
 1. `TabActions.swift` and `NavigationPolicy.swift` choose a Safari-style user agent for the three supported HTTPS hosts and reset it on other main-frame destinations.
 2. `Browser.swift` uses the tab’s settings when creating its content controller. The page-world script `CocoaData/YouTube.js` filters recognized player data. It leaves playback URLs alone.
@@ -51,9 +51,9 @@ The [Privacy Core library](docs/DARKELF_PRIVACY_CORE.md) compiles rule lists. Th
 | Generated/WebScripts.swift | Compiled JavaScript resources |
 | Checks/embed-scripts.py | JavaScript embedding utility |
 | Checks/verify-assets.py | Resource integrity verification |
-| Checks/assets-805.json | Release resource manifest |
+| Checks/assets-806.json | Release resource manifest |
 
-Build 6 embeds 12 reviewed JavaScript resources in Swift.
+Cocoa embeds 12 reviewed JavaScript resources in Swift.
 The original JavaScript files remain available for inspection.
 
 ## Native technology stack
@@ -66,3 +66,8 @@ The original JavaScript files remain available for inspection.
 
 Darkelf Cocoa uses Apple's system WebKit rather than bundling
 a separate browser engine.
+
+
+## Shield and About views
+
+`Source/BrowserControls.swift` presents the toolbar popover and About card. The inspector in `Source/Inspector.swift` shares the version accessor in `Source/BrowserModels.swift`. Both views read `CFBundleShortVersionString` from the running app.
